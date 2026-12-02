@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering prototype a supervisor tests on his own
+   IDEA a newspaper graphics desk explaining one mechanism: the desk between agents and clients
+   PICTURE the live desk itself: questions, tier, checks, the gate, the client system, the append-only record
+   COLOUR pale pink ground, ink, teal for passed/released, claret for blocked
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT laptop: setup | desk + gate | record; phone: title, desk, record */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--panel:light-dark(#fff6f3,#271e1a);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5b524e,#b9aca6);--rule:light-dark(#e8c9c0,#3d302b);--teal:light-dark(#0d7680,#4fb7c0);--claret:light-dark(#990f3d,#ff6f97);--tealbg:light-dark(#d4ecec,#14393c);--clbg:light-dark(#f7d3dc,#4a1626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-weight:800;font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-weight:800;font-size:22px;line-height:1.15;margin:0 0 10px}
+p{margin:0 0 10px;max-width:70ch}
+.lead{font-size:17px;max-width:72ch}
+.small{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.q:last-of-type{border-bottom:0}
+.tog{display:flex;gap:4px}
+.tog button{min-width:52px}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+button.stop{border-color:var(--claret);color:var(--claret)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.tier{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tier b{font-weight:800;font-size:clamp(34px,4vw,44px);line-height:1}
+.need{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap}
+.chip.ok{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
+.chip.miss{background:var(--clbg);border-color:var(--claret);color:var(--claret)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.gate{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:15px;min-height:48px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.gate.bad{background:var(--clbg);color:var(--claret)}
+.gate.good{background:var(--tealbg);color:var(--teal)}
+.track{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}
+.st{font-size:12px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--mute);white-space:nowrap}
+.st.done{color:var(--ink)}
+.st.now{background:var(--ink);color:var(--bg)}
+.sys{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px;border:1px dashed var(--mute);border-radius:8px}
+.lock{font-size:12px;white-space:nowrap;padding:3px 8px;border-radius:6px;background:var(--tealbg);color:var(--teal)}
+.log{font-size:13px;max-height:420px;overflow:auto;margin:0;padding:0;list-style:none;counter-reset:n}
+.log li{padding:6px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.2em 3.6em minmax(0,1fr);gap:6px}
+.log li span:first-child{color:var(--mute)}
+.log li.bad{color:var(--claret)}
+.log li.good{color:var(--teal)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.counts div{background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
+.counts b{display:block;font-size:22px;color:var(--ink)}
+.story{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--teal);background:var(--panel);font-size:14px;border-radius:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:18px;border-radius:3px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .rec{grid-column:1/-1}}
+@media(max-width:600px){.grid,.two{grid-template-columns:minmax(0,1fr)}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.log li{grid-template-columns:2em minmax(0,1fr)}.log li span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:no-preference){.gate{transition:background .25s}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:8px">
+  <h1>Check desk: nothing reaches a client until its checks are on record</h1>
+  <p class="lead">A clickable version of the thesis prototype (checklist #8). Answer three questions about a task, record checks, and try to release it. The desk holds the only key to the client's system, and every step is written to a record that cannot be edited.</p>
+  <p class="small">Simulated data only (Clients A–F, staff as role codes). Same rules as the Python notebook, where 21 automatic tests check them: <a href="https://colab.research.google.com/drive/1NhDgGBFw54BMIYni8IBdk3eVk95atFfi?usp=sharing">open the notebook in Colab</a>.</p>
+</header>
+
+<main class="band" style="padding-top:8px">
+  <div class="grid">
+    <section class="card" aria-label="Task set-up">
+      <h2>1. The task</h2>
+      <p class="small">Start from an episode, or set the answers yourself.</p>
+      <div class="presets" id="presets"></div>
+      <div id="story" class="story"></div>
+      <div id="qs" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" aria-label="Check desk">
+      <h2>2. The desk</h2>
+      <div class="tier"><b id="tier">–</b><span class="small" id="rule"></span></div>
+      <div class="small">Needed before release:</div>
+      <div class="need" id="need"></div>
+      <div class="acts" id="acts"></div>
+      <div class="gate" id="gate" role="status" aria-live="polite">Record the checks, then press Release.</div>
+      <div class="track" id="track"></div>
+      <div class="sys"><div style="flex:1"><b id="sysname">Client system</b><div class="small" id="syscontent">Nothing published yet.</div></div><span class="lock">Key held by the desk</span></div>
+    </section>
+
+    <section class="card rec" aria-label="Record">
+      <h2>3. The record</h2>
+      <p class="small">Append-only: rows are only ever added. A correction would be a new row.</p>
+      <ol class="log" id="log"></ol>
+      <div class="counts" id="counts"></div>
+    </section>
+  </div>
+</main>
+
+<section class="band">
+  <div class="two">
+    <div>
+      <h2>The rules (decision table v1, hit policy "first")</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>#</th><th>When</th><th>Tier</th><th>Checks before release</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Protected action (money, accounts, domains, publishing)</td><td>High</td><td>Operator, second person, Director approval</td></tr>
+          <tr><td>2</td><td>2 or 3 "yes" answers</td><td>High</td><td>Operator, second person, client approval</td></tr>
+          <tr><td>3</td><td>1 "yes" answer</td><td>Medium</td><td>Operator</td></tr>
+          <tr><td>4</td><td>0 "yes", started by a schedule</td><td>Medium</td><td>Operator</td></tr>
+          <tr><td>5</td><td>0 "yes", started by a person</td><td>Low</td><td>Agent self-check</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="margin-top:8px">Plus: anything that goes straight to the client (for example SMS alerts) needs a recorded test (R9). If the work changes after a check, all checks start again.</p>
+    </div>
+    <div>
+      <h2>Tested on real client decisions</h2>
+      <p>Client D's sheet holds Orbidots' verdict and the client's verdict on 280 leads. This data was not used to design the desk.</p>
+      <div class="bar"><span>Orbidots approved</span><i style="width:91%;background:var(--ink)"></i><span>91%</span></div>
+      <div class="bar"><span>Client approved</span><i style="width:30%;background:var(--claret)"></i><span>30%</span></div>
+      <div class="bar"><span>Rejections caught</span><i style="width:50%;background:var(--teal)"></i><span>78/157</span></div>
+      <p class="small">Checking the client's own brief before sending would have flagged half of the leads the client later rejected. The most common reason, low views, is not in the sheet and could not be tested.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band small" style="padding-top:0">Prototype v1.1, 2 December 2026. Master's thesis, Aarhus University (BTECH). Built from requirements R1–R15, the DMN table, the UML diagrams, schema v1.1 and architecture option A. It records checks; it cannot judge how good a check was.</footer>
+
+<script>
+{
+const PRE = {
+  E9:{label:"E9 video post",sys:"Client B social",a:{cs:1,hu:1,ls:1,prot:0,sched:0,direct:0},
+      story:"At Orbidots: a video post for Client B went live while the client was still reviewing it (M3, 30/09/2026). Try Release before the client approves.",
+      play:["op","rev","release","client","release"]},
+  E5:{label:"E5 SMS alerts",sys:"Client A shop",a:{cs:1,hu:0,ls:0,prot:0,sched:1,direct:1},
+      story:"At Orbidots: scheduled SMS stock alerts never worked, and the client noticed 16 days later (M5, 30/09/2026). The desk asks for a test first.",
+      play:["op","release","testfail"]},
+  E8:{label:"E8 ad campaign",sys:"Client C ad account",a:{cs:1,hu:1,ls:1,prot:1,sched:0,direct:0},
+      story:"At Orbidots: ad work for Client C started without a request anyone could trace, and the agents were later told to stop (Q3, Q4). Ad spend is a protected action.",
+      play:["op","rev","stop","release"]},
+  OWN:{label:"Set my own",sys:"Client A shop",a:{cs:0,hu:0,ls:0,prot:0,sched:0,direct:0},story:"Change the answers below and watch the tier and the checks change.",play:[]}
+};
+const QS=[["cs","Will the client see it?"],["hu","Is it hard to undo?"],["ls","Does it act on a live system?"],["prot","Protected action (money, accounts, domains, publishing)?"],["sched","Started by a schedule, not a person?"],["direct","Goes straight to the client (e.g. alerts)?"]];
+const STATES=["Requested","Produced","TierSet","InCheck","WaitingForApproval","Released","Closed"];
+const NAMES={self:"Agent self-check",operator:"Operator",reviewer:"Second person",test:"Test",client_approval:"Client approval",director_approval:"Director approval"};
+let S, clock;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function decide(a){
+  const yes=a.cs+a.hu+a.ls; let r;
+  if(a.prot) r=[1,"High",["operator","reviewer","director_approval"]];
+  else if(yes>=2) r=[2,"High",["operator","reviewer","client_approval"]];
+  else if(yes===1) r=[3,"Medium",["operator"]];
+  else if(a.sched) r=[4,"Medium",["operator"]];
+  else r=[5,"Low",["self"]];
+  if(a.direct && !r[2].includes("test")) r=[r[0],r[1],r[2].concat("test")];
+  return r;
+}
+function time(){clock+=4;const h=9+Math.floor(clock/60),m=clock%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");}
+function log(t,cls){S.log.push([time(),t,cls||""]);}
+function setState(st){S.state=st;S.path.push(st);}
+
+function load(key){
+  const p=PRE[key]; clock=0;
+  S={key,a:{...p.a},sys:p.sys,log:[],path:[],done:new Set(),state:"",stopped:false,released:false,counts:{blocked:0,sentback:0,released:0,problems:0},published:""};
+  log("Request recorded: who asked, when, channel (R1); confirmation sent to client (R2)");
+  setState("Requested");
+  log("Agent produced the work; contributors recorded (R10)"); setState("Produced");
+  assess("Tier set");
+  render();
+}
+function assess(why){
+  const [rule,tier,need]=decide(S.a);
+  S.rule=rule;S.tier=tier;S.need=need;S.done=new Set();
+  log(why+": "+tier+" by rule "+rule+" (rules v1)"); setState("TierSet"); setState("InCheck");
+}
+function missing(){return S.need.filter(n=>!S.done.has(n));}
+function act(k){
+  if(S.released&&k!=="outcomeok"&&k!=="outcomebad"){log("Already released. A problem now opens a new fix task.","");render();return;}
+  const m=missing();
+  if(k==="self"){if(!S.need.includes("self")){log("Agent self-check noted, but this tier needs people.","");}else{S.done.add("self");log("Agent self-check: pass");}}
+  if(k==="op"){if(S.need.includes("self")&&!S.need.includes("operator")){log("Operator check noted (not required for Low).");}else{S.done.add("operator");log("Operator OP1 checked: pass");}}
+  if(k==="rev"){if(!S.need.includes("reviewer")){log("Second check noted (not required for this tier).");}else{S.done.add("reviewer");log("Reviewer REV1 (second person) checked: pass");}}
+  if(k==="selfrev"){log("Refused: the operator cannot be the second person on own work (R4)","bad");}
+  if(k==="test"){if(!S.need.includes("test")){log("Test noted (not required here).");}else{S.done.add("test");log("Test recorded: pass (R9)");}}
+  if(k==="testfail"){log("Test recorded: FAILED, test SMS not received. Sent back before release","bad");S.counts.sentback++;setState("Rework");assess("Re-assessed after rework");}
+  if(k==="client"){if(!S.need.includes("client_approval")){log("Client approval noted (not required here).");}else{S.done.add("client_approval");log("Client CA clicked the approval link: approved (click = proof)","good");}}
+  if(k==="dir"){if(!S.need.includes("director_approval")){log("Director approval noted (not required here).");}else{S.done.add("director_approval");log("Director approved the protected action","good");}}
+  if(k==="change"){log("Work changed after checks: old checks no longer count","bad");S.counts.sentback++;setState("Rework");assess("Re-assessed");}
+  if(k==="stop"){S.stopped=true;log("Director stopped the task: budget not agreed (R11)","bad");setState("Stopped");}
+  if(k==="agent"){log("Agent tried to write to "+S.sys+" directly: refused, no key","bad");}
+  if(k==="release"){
+    if(S.stopped){S.counts.blocked++;log("Release BLOCKED: task was stopped by the Director","bad");}
+    else if(m.length){S.counts.blocked++;log("Release BLOCKED: missing "+m.map(x=>NAMES[x].toLowerCase()).join(", "),"bad");}
+    else{S.released=true;S.counts.released++;S.published=S.label||PRE[S.key].label;log("Released to "+S.sys+" by the desk, with every check on record","good");setState("Released");}
+  }
+  if(k==="outcomeok"&&S.released){log("Outcome: approved first time, no problem (R12)","good");setState("Closed");}
+  if(k==="outcomebad"&&S.released){S.counts.problems++;log("Outcome: problem found by client. New fix task #2 opened, linked to this one","bad");setState("Closed");}
+  const nowPending=S.tier==="High"&&!S.stopped&&!S.released&&missing().length&&missing().every(x=>x.endsWith("approval"));
+  if(nowPending&&S.state!=="WaitingForApproval")setState("WaitingForApproval");
+  render();
+}
+function render(){
+  $("presets").innerHTML=Object.entries(PRE).map(([k,p])=>`<button type="button" data-p="${k}" class="${S.key===k?"on":""}">${esc(p.label)}</button>`).join("")+(PRE[S.key].play.length?`<button type="button" class="go" id="play">Play the replay</button>`:"");
+  $("story").textContent=PRE[S.key].story;
+  $("qs").innerHTML=QS.map(([k,t])=>`<div class="q"><span>${esc(t)}</span><span class="tog"><button type="button" data-q="${k}" data-v="1" class="${S.a[k]?"on":""}" aria-pressed="${!!S.a[k]}">Yes</button><button type="button" data-q="${k}" data-v="0" class="${S.a[k]?"":"on"}" aria-pressed="${!S.a[k]}">No</button></span></div>`).join("");
+  $("tier").textContent=S.tier;
+  $("rule").textContent="rule "+S.rule+" of 5, rules v1";
+  $("need").innerHTML=S.need.map(n=>`<span class="chip ${S.done.has(n)?"ok":"miss"}">${S.done.has(n)?"✓ ":""}${esc(NAMES[n])}</span>`).join("");
+  const A=[["op","Operator checks"],["rev","Second person checks"],["selfrev","Operator reviews own work"],["test","Test passes"],["testfail","Test fails"],["client","Client approves (link)"],["dir","Director approves"],["self","Agent self-check"],["change","Work changes"],["agent","Agent writes directly"],["stop","Director stops","stop"],["release","Release to client","go"]];
+  const B=S.released?[["outcomeok","Outcome: OK first time","go"],["outcomebad","Outcome: problem found","stop"]]:[];
+  $("acts").innerHTML=A.concat(B).map(([k,t,c])=>`<button type="button" data-a="${k}" class="${c||""}">${esc(t)}</button>`).join("");
+  const last=S.log[S.log.length-1];
+  const g=$("gate");g.className="gate"+(last&&last[2]?" "+last[2]:"");g.textContent=last?last[1]:"";
+  const seen=new Set(S.path);
+  const extra=S.path.includes("Rework")?["Rework"]:[];const ex2=S.stopped?["Stopped"]:[];
+  $("track").innerHTML=STATES.concat(extra,ex2).map(s=>`<span class="st ${s===S.state?"now":seen.has(s)?"done":""}">${s.replace("WaitingForApproval","Waiting for approval").replace("TierSet","Tier set").replace("InCheck","In check")}</span>`).join("");
+  $("sysname").textContent=S.sys;
+  $("syscontent").textContent=S.released?"Published: the "+PRE[S.key].label.replace(/^E\d+ /,"")+", released by the desk.":"Nothing published yet. Only the desk can write here.";
+  $("log").innerHTML=S.log.map((r,i)=>`<li class="${r[2]}"><span>${i+1}</span><span>${r[0]}</span><span>${esc(r[1])}</span></li>`).join("");
+  $("log").scrollTop=1e6;
+  const c=S.counts;
+  $("counts").innerHTML=[["Release blocks",c.blocked],["Sent back",c.sentback],["Released",c.released],["Problems after",c.problems]].map(([t,v])=>`<div><b>${v}</b>${t}</div>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.p){load(b.dataset.p);return;}
+  if(b.id==="play"){const steps=PRE[S.key].play.slice();load(S.key);let i=0;const run=()=>{if(i<steps.length){act(steps[i++]);setTimeout(run,matchMedia("(prefers-reduced-motion: reduce)").matches?0:900);}};setTimeout(run,600);return;}
+  if(b.dataset.q){const v=+b.dataset.v;if(S.a[b.dataset.q]===v)return;S.a[b.dataset.q]=v;if(S.released){render();return;}assess("Answers changed, re-assessed");render();return;}
+  if(b.dataset.a)act(b.dataset.a);
+});
+load("E9");
+}
+</script>
+</body>
+</html>
