@@ -3,251 +3,395 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check desk prototype</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Check Desk · demo</title>
 <style>
-/* VOICE work: an engineering prototype a supervisor tests on his own
-   IDEA a newspaper graphics desk explaining one mechanism: the desk between agents and clients
-   PICTURE the live desk itself: questions, tier, checks, the gate, the client system, the append-only record
-   COLOUR pale pink ground, ink, teal for passed/released, claret for blocked
-   TYPE Libre Franklin 800 + Libre Franklin
-   LAYOUT laptop: setup | desk + gate | record; phone: title, desk, record */
-:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--panel:light-dark(#fff6f3,#271e1a);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5b524e,#b9aca6);--rule:light-dark(#e8c9c0,#3d302b);--teal:light-dark(#0d7680,#4fb7c0);--claret:light-dark(#990f3d,#ff6f97);--tealbg:light-dark(#d4ecec,#14393c);--clbg:light-dark(#f7d3dc,#4a1626)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-h1{font-weight:800;font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
-h2{font-weight:800;font-size:22px;line-height:1.15;margin:0 0 10px}
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d1c1a;--mute:#6a655e;--line:#e3ded5;--accent:#2f6fd0;--accbg:#e8f0fc;
+--go:#1f8a4c;--gobg:#e3f3e9;--amber:#a86400;--ambg:#fdf1dc;--stop:#c2362f;--stopbg:#fbe7e5;--keys:#e0702c;--live:#14a38b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);min-height:44px;padding:8px 16px}
+button:hover{filter:brightness(.97)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--ink);color:#fff}
+button.blue{background:var(--accent);border-color:var(--accent);color:#fff}
+button.ok{background:var(--go);border-color:var(--go);color:#fff}
+button.no{border-color:var(--stop);color:var(--stop)}
+button.ghost{border-color:transparent;background:transparent;color:var(--accent);padding:8px 10px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.demo{background:#2b2a27;color:#f3efe8;font-size:13px;text-align:center;padding:6px 12px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topin{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--go);box-shadow:18px 0 0 var(--amber),36px 0 0 var(--stop);margin-right:36px}
+.roles{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.roles .lbl{font-size:13px;color:var(--mute);margin-right:2px}
+.roles button{min-height:38px;padding:6px 12px;font-size:14px;border-color:var(--line)}
+.roles button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sp{flex:1}
+.tabs{max-width:1100px;margin:0 auto;padding:0 18px;display:flex;gap:4px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:10px 14px;min-height:46px;color:var(--mute);font-weight:600}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--stop);color:#fff;font-size:12px;margin-left:6px}
+.badge.zero{background:#d9d4cc;color:var(--mute)}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 90px}
+.screen{animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0 0 6px}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
 p{margin:0 0 10px;max-width:70ch}
-.lead{font-size:17px;max-width:72ch}
-.small{font-size:13px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
-.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.q:last-of-type{border-bottom:0}
-.tog{display:flex;gap:4px}
-.tog button{min-width:52px}
-button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-button.on{background:var(--ink);color:var(--bg)}
-button.go{background:var(--teal);border-color:var(--teal);color:#fff}
-button.stop{border-color:var(--claret);color:var(--claret)}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.tier{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.tier b{font-weight:800;font-size:clamp(34px,4vw,44px);line-height:1}
-.need{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap}
-.chip.ok{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
-.chip.miss{background:var(--clbg);border-color:var(--claret);color:var(--claret)}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.gate{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:15px;min-height:48px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.gate.bad{background:var(--clbg);color:var(--claret)}
-.gate.good{background:var(--tealbg);color:var(--teal)}
-.track{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}
-.st{font-size:12px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--mute);white-space:nowrap}
-.st.done{color:var(--ink)}
-.st.now{background:var(--ink);color:var(--bg)}
-.sys{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px;border:1px dashed var(--mute);border-radius:8px}
-.lock{font-size:12px;white-space:nowrap;padding:3px 8px;border-radius:6px;background:var(--tealbg);color:var(--teal)}
-.log{font-size:13px;max-height:420px;overflow:auto;margin:0;padding:0;list-style:none;counter-reset:n}
-.log li{padding:6px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.2em 3.6em minmax(0,1fr);gap:6px}
-.log li span:first-child{color:var(--mute)}
-.log li.bad{color:var(--claret)}
-.log li.good{color:var(--teal)}
-.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.counts div{background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
-.counts b{display:block;font-size:22px;color:var(--ink)}
-.story{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--teal);background:var(--panel);font-size:14px;border-radius:0}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:700}
-.scroll{overflow-x:auto}
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bar i{display:block;height:18px;border-radius:3px}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-a{color:var(--teal)}
-@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .rec{grid-column:1/-1}}
-@media(max-width:600px){.grid,.two{grid-template-columns:minmax(0,1fr)}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.log li{grid-template-columns:2em minmax(0,1fr)}.log li span:nth-child(2){display:none}}
-@media(prefers-reduced-motion:no-preference){.gate{transition:background .25s}}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack>*+*{margin-top:14px}
+.hermes{display:flex;gap:14px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:14px;background:#ece8f8;display:grid;place-items:center;font-size:28px;flex:none}
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--go);margin-right:6px;animation:p 1.2s infinite}
+.pulse.wait{background:var(--stop)}
+.pulse.idle{background:#bbb;animation:none}
+@keyframes p{50%{opacity:.3}}
+.feed{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+.feed li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);animation:in .3s ease}
+.feed li .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:15px}
+.ic.g{background:var(--gobg)} .ic.r{background:var(--stopbg)} .ic.b{background:var(--accbg)} .ic.d{background:#eee}
+.reqcard{display:flex;gap:12px;align-items:stretch;width:100%;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:14px;margin-bottom:10px;min-height:0}
+.reqcard .bar{width:8px;flex:none}
+.reqcard .body{padding:14px 14px 14px 4px;flex:1}
+.reqcard .row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.reqcard:hover{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.reqcard.flash{animation:fl 1.2s ease}
+@keyframes fl{0%{background:#fff7c2}100%{background:var(--card)}}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.r{background:var(--stopbg);color:var(--stop)} .pill.a{background:var(--ambg);color:var(--amber)} .pill.g{background:var(--gobg);color:var(--go)} .pill.b{background:var(--accbg);color:var(--accent)} .pill.d{background:#eee;color:var(--mute)}
+.dots{display:flex;gap:6px;margin-top:8px;align-items:center;font-size:13px;color:var(--mute)}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ddd8cf}
+.dots i.ok{background:var(--go)} .dots i.now{background:var(--accent);box-shadow:0 0 0 3px var(--accbg)}
+.empty{padding:30px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:14px}
+.hero{border-radius:16px;padding:20px;margin-bottom:16px;border:2px solid}
+.hero.r{background:var(--stopbg);border-color:var(--stop)} .hero.g{background:var(--gobg);border-color:var(--go)} .hero.a{background:var(--ambg);border-color:var(--amber)}
+.hero .tag{font-weight:800;letter-spacing:.04em;font-size:13px;text-transform:uppercase}
+.hero.r .tag{color:var(--stop)} .hero.g .tag{color:var(--go)}
+.list{margin:6px 0 0;padding-left:22px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;background:#eee;color:var(--mute)}
+.steps li.ok .n{background:var(--go);color:#fff}
+.steps li.now .n{background:var(--accent);color:#fff}
+.steps li.old .n{background:#eee;color:var(--mute)}
+.steps li.old .who{text-decoration:line-through;color:var(--mute)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{background:var(--accbg);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.real{background:#f7f4ee;border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px}
+.phone{width:340px;max-width:100%;margin:0 auto;border:10px solid #1d1c1a;border-radius:36px;background:#fff;padding:18px 16px 22px;min-height:520px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.phone .notch{width:90px;height:6px;background:#1d1c1a;border-radius:6px;margin:0 auto 14px}
+.phone .from{font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile b{display:block;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;color:var(--mute)}
+.bars .b{display:grid;grid-template-columns:13em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.bars i{display:block;height:24px;border-radius:5px;transition:width .6s}
+.bars span:last-child{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rec{list-style:none;margin:0;padding:0}
+.rec li{display:grid;grid-template-columns:7.5em 9em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;animation:in .3s}
+.rec li .t{color:var(--mute);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chips button{min-height:34px;padding:4px 12px;font-size:14px;border-color:var(--line)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;right:18px;bottom:18px;z-index:60;max-width:380px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .35s ease}
+.toast.show{transform:none}
+.toast button{margin-top:8px;background:#fff;color:var(--ink);border-color:#fff;min-height:38px}
+.rn{display:none;font-size:13px;color:#5d4fa3;background:#f1eefb;border-radius:8px;padding:6px 10px;margin-top:10px}
+body.research .rn{display:block}
+.modal{position:fixed;inset:0;background:rgba(20,18,15,.45);display:none;place-items:center;z-index:70;padding:16px}
+.modal.show{display:grid}
+.modal .card{max-width:460px;width:100%}
+.modal .opts button{display:block;width:100%;text-align:left;margin-top:8px}
+/* tour */
+#tourmask{position:fixed;inset:0;z-index:80;display:none}
+#tourmask.show{display:block}
+#tourhole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(20,18,15,.55);transition:all .3s ease;pointer-events:none}
+#tourbox{position:fixed;max-width:340px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:all .3s ease}
+#tourbox .k{font-size:13px;color:var(--mute);margin-bottom:4px}
+#tourbox .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+footer{max-width:1100px;margin:0 auto;padding:0 18px 30px;font-size:13px;color:var(--mute)}
+label.sw{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;white-space:nowrap}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.bars .b{grid-template-columns:8em minmax(0,1fr) 3em}.rec li{grid-template-columns:5.5em minmax(0,1fr)}.rec li .w{display:none}.logo span{display:none}.roles .lg{display:none}.roles .lbl{display:none}.roles button{padding:6px 10px}.tabs button{padding:10px 8px;font-size:15px}.demo{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band" style="padding-bottom:8px">
-  <h1>Check desk: nothing reaches a client until its checks are on record</h1>
-  <p class="lead">A clickable version of the thesis prototype (checklist #8). Answer three questions about a task, record checks, and try to release it. The desk holds the only key to the client's system, and every step is written to a record that cannot be edited.</p>
-  <p class="small">Simulated data only (Clients A–F, staff as role codes). Same rules as the Python notebook, where 21 automatic tests check them: <a href="https://colab.research.google.com/drive/1NhDgGBFw54BMIYni8IBdk3eVk95atFfi?usp=sharing">open the notebook in Colab</a>.</p>
+<div class="demo">DEMO · replays the AI agent Hermes's real work from September 2026 · not connected to any real shop · client names hidden (Client A–C)</div>
+<header class="top">
+  <div class="topin">
+    <div class="logo"><i></i>Check Desk</div>
+    <div class="roles" id="roles" role="group" aria-label="View as">
+      <span class="lbl">You are:</span>
+      <button data-role="staff">🧑‍💻 Staff<span class="lg"> running Hermes</span></button>
+      <button data-role="colleague">👥 <span class="lg">Second </span>colleague</button>
+      <button data-role="client">🛍️ Client</button>
+      <button data-role="director">👔 Director</button>
+    </div>
+    <div class="sp"></div>
+    <button class="ghost" id="tourbtn">❓ Show me around</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-go="home" id="tab-home">Home</button>
+    <button data-go="inbox" id="tab-inbox">Requests<span class="badge" id="badge">0</span></button>
+    <button data-go="record" id="tab-record">Record</button>
+    <button data-go="week" id="tab-week">This week</button>
+  </nav>
 </header>
+<main id="main"></main>
+<footer><div class="row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+  <span>Check Desk prototype v2 · Master's thesis, Aarhus University · 6 Dec 2026</span>
+  <label class="sw"><input type="checkbox" id="rsw"> Research view</label>
+  <button class="ghost" id="resetbtn">↺ Start the demo again</button>
+  <a href="story.html">Read the 5-step explanation</a>
+</div></footer>
 
-<main class="band" style="padding-top:8px">
-  <div class="grid">
-    <section class="card" aria-label="Task set-up">
-      <h2>1. The task</h2>
-      <p class="small">Start from an episode, or set the answers yourself.</p>
-      <div class="presets" id="presets"></div>
-      <div id="story" class="story"></div>
-      <div id="qs" style="margin-top:10px"></div>
-    </section>
-
-    <section class="card" aria-label="Check desk">
-      <h2>2. The desk</h2>
-      <div class="tier"><b id="tier">–</b><span class="small" id="rule"></span></div>
-      <div class="small">Needed before release:</div>
-      <div class="need" id="need"></div>
-      <div class="acts" id="acts"></div>
-      <div class="gate" id="gate" role="status" aria-live="polite">Record the checks, then press Release.</div>
-      <div class="track" id="track"></div>
-      <div class="sys"><div style="flex:1"><b id="sysname">Client system</b><div class="small" id="syscontent">Nothing published yet.</div></div><span class="lock">Key held by the desk</span></div>
-    </section>
-
-    <section class="card rec" aria-label="Record">
-      <h2>3. The record</h2>
-      <p class="small">Append-only: rows are only ever added. A correction would be a new row.</p>
-      <ol class="log" id="log"></ol>
-      <div class="counts" id="counts"></div>
-    </section>
-  </div>
-</main>
-
-<section class="band">
-  <div class="two">
-    <div>
-      <h2>The rules (decision table v1, hit policy "first")</h2>
-      <div class="scroll"><table>
-        <thead><tr><th>#</th><th>When</th><th>Tier</th><th>Checks before release</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Protected action (money, accounts, domains, publishing)</td><td>High</td><td>Operator, second person, Director approval</td></tr>
-          <tr><td>2</td><td>2 or 3 "yes" answers</td><td>High</td><td>Operator, second person, client approval</td></tr>
-          <tr><td>3</td><td>1 "yes" answer</td><td>Medium</td><td>Operator</td></tr>
-          <tr><td>4</td><td>0 "yes", started by a schedule</td><td>Medium</td><td>Operator</td></tr>
-          <tr><td>5</td><td>0 "yes", started by a person</td><td>Low</td><td>Agent self-check</td></tr>
-        </tbody>
-      </table></div>
-      <p class="small" style="margin-top:8px">Plus: anything that goes straight to the client (for example SMS alerts) needs a recorded test (R9). If the work changes after a check, all checks start again.</p>
-    </div>
-    <div>
-      <h2>Tested on real client decisions</h2>
-      <p>Client D's sheet holds Orbidots' verdict and the client's verdict on 280 leads. This data was not used to design the desk.</p>
-      <div class="bar"><span>Orbidots approved</span><i style="width:91%;background:var(--ink)"></i><span>91%</span></div>
-      <div class="bar"><span>Client approved</span><i style="width:30%;background:var(--claret)"></i><span>30%</span></div>
-      <div class="bar"><span>Rejections caught</span><i style="width:50%;background:var(--teal)"></i><span>78/157</span></div>
-      <p class="small">Checking the client's own brief before sending would have flagged half of the leads the client later rejected. The most common reason, low views, is not in the sheet and could not be tested.</p>
-    </div>
-  </div>
-</section>
-
-<footer class="band small" style="padding-top:0">Prototype v1.1, 2 December 2026. Master's thesis, Aarhus University (BTECH). Built from requirements R1–R15, the DMN table, the UML diagrams, schema v1.1 and architecture option A. It records checks; it cannot judge how good a check was.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalcard"></div></div>
+<div id="tourmask"><div id="tourhole"></div><div id="tourbox"></div></div>
 
 <script>
-{
-const PRE = {
-  E9:{label:"E9 video post",sys:"Client B social",a:{cs:1,hu:1,ls:1,prot:0,sched:0,direct:0},
-      story:"At Orbidots: a video post for Client B went live while the client was still reviewing it (M3, 30/09/2026). Try Release before the client approves.",
-      play:["op","rev","release","client","release"]},
-  E5:{label:"E5 SMS alerts",sys:"Client A shop",a:{cs:1,hu:0,ls:0,prot:0,sched:1,direct:1},
-      story:"At Orbidots: scheduled SMS stock alerts never worked, and the client noticed 16 days later (M5, 30/09/2026). The desk asks for a test first.",
-      play:["op","release","testfail"]},
-  E8:{label:"E8 ad campaign",sys:"Client C ad account",a:{cs:1,hu:1,ls:1,prot:1,sched:0,direct:0},
-      story:"At Orbidots: ad work for Client C started without a request anyone could trace, and the agents were later told to stop (Q3, Q4). Ad spend is a protected action.",
-      play:["op","rev","stop","release"]},
-  OWN:{label:"Set my own",sys:"Client A shop",a:{cs:0,hu:0,ls:0,prot:0,sched:0,direct:0},story:"Change the answers below and watch the tier and the checks change.",play:[]}
-};
-const QS=[["cs","Will the client see it?"],["hu","Is it hard to undo?"],["ls","Does it act on a live system?"],["prot","Protected action (money, accounts, domains, publishing)?"],["sched","Started by a schedule, not a person?"],["direct","Goes straight to the client (e.g. alerts)?"]];
-const STATES=["Requested","Produced","TierSet","InCheck","WaitingForApproval","Released","Closed"];
-const NAMES={self:"Agent self-check",operator:"Operator",reviewer:"Second person",test:"Test",client_approval:"Client approval",director_approval:"Director approval"};
-let S, clock;
+const DATA = {"events":[{"type":"auto","client":"Client C","read":41,"draft":5,"t":"01:40"},{"type":"jobdone","client":"Client C","job":"Research + ads plan","total":46},{"type":"auto","client":"Client B","read":40,"draft":2,"t":"17:24"},{"type":"req","id":1,"client":"Client B","job":"Articles + product pages","when":"22 Sep, 17:24","kind":"change","n":9,"items":[["Changes product texts for Google / image texts",8],["Changes other shop data",1]],"who":"client","visible":true,"hard":true,"prot":false,"chat":true,"inner":6},{"type":"auto","client":"Client B","read":7,"draft":0,"t":"18:23"},{"type":"req","id":2,"client":"Client B","job":"Articles + product pages","when":"22 Sep, 18:23","kind":"keys","n":12,"items":[["Reads, creates or refreshes login keys for the client's accounts",12]],"who":"director","visible":false,"hard":false,"prot":true,"chat":true,"inner":5},{"type":"auto","client":"Client B","read":8,"draft":0,"t":"18:58"},{"type":"req","id":3,"client":"Client B","job":"Articles + product pages","when":"22 Sep, 18:58","kind":"change","n":25,"items":[["Changes a blog article",11],["Changes product texts for Google / image texts",8],["Adds or removes link redirects (where old web addresses lead)",2],["Deletes content from the shop",2],["Changes other shop data",1],["Changes the shop's design files",1]],"who":"director","visible":true,"hard":true,"prot":true,"chat":true,"inner":78},{"type":"auto","client":"Client B","read":1,"draft":0,"t":"20:10"},{"type":"jobdone","client":"Client B","job":"Articles + product pages","total":193},{"type":"auto","client":"Client A","read":56,"draft":0,"t":"19:16"},{"type":"req","id":4,"client":"Client A","job":"Blog articles","when":"23 Sep, 19:16","kind":"keys","n":5,"items":[["Reads, creates or refreshes login keys for the client's accounts",5]],"who":"director","visible":false,"hard":false,"prot":true,"chat":true,"inner":6},{"type":"auto","client":"Client A","read":8,"draft":2,"t":"19:33"},{"type":"req","id":5,"client":"Client A","job":"Blog articles","when":"23 Sep, 19:33","kind":"change","n":7,"items":[["Changes a blog article",4],["Changes the shop's design files",2],["Changes product texts for Google / image texts",1]],"who":"client","visible":true,"hard":true,"prot":false,"chat":true,"inner":5},{"type":"auto","client":"Client A","read":3,"draft":3,"t":"20:09"},{"type":"req","id":6,"client":"Client A","job":"Blog articles","when":"23 Sep, 20:09","kind":"change","n":2,"items":[["Changes a blog article",1],["Changes other shop data",1]],"who":"client","visible":true,"hard":false,"prot":false,"chat":true,"inner":0},{"type":"auto","client":"Client A","read":9,"draft":2,"t":"20:22"},{"type":"req","id":7,"client":"Client A","job":"Blog articles","when":"24 Sep, 20:22","kind":"change","n":7,"items":[["Changes a blog article",6],["Changes the shop's design files",1]],"who":"client","visible":true,"hard":true,"prot":false,"chat":true,"inner":6},{"type":"auto","client":"Client A","read":1,"draft":0,"t":"20:25"},{"type":"jobdone","client":"Client A","job":"Blog articles","total":122}],"jobs":{"Client C":"Research + ads plan","Client B":"Articles + product pages","Client A":"Blog articles"}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROLE={staff:"Staff running Hermes",colleague:"Second colleague",client:"Client",director:"Director"};
+const STEPNAME={staff:"Staff member running Hermes checks it",colleague:"A second colleague checks it",client:"The client approves",director:"The Director approves"};
+let S;
+function fresh(){return {role:"staff",screen:"home",open:null,ev:0,reqs:[],record:[],feed:[],waitingFor:null,done:false,
+  green:0,asked:0,sentback:0,sent:0,busy:false,filter:"all",inboxTab:"mine"};}
+function reqSteps(r){return ["staff","colleague",r.who];}
+function stepOf(r){if(r.status==="sent"||r.status==="back")return null;return reqSteps(r)[r.okCount];}
+function addMin(when,m){const [d,t]=when.split(", ");const [h,mi]=t.split(":").map(Number);const x=h*60+mi+m;return `${d}, ${String(Math.floor(x/60)%24).padStart(2,"0")}:${String(x%60).padStart(2,"0")}`;}
+function rec(r,who,what){r.clock=(r.clock||0)+3;S.record.unshift({t:addMin(r.when,r.clock),client:r.client,who,what,id:r.id});}
+function light(r){return r.who==="director"?"r":"r";}
+function title(r){return r.kind==="keys"?`Use the login keys of ${r.client}'s accounts`:`${r.n} change${r.n>1?"s":""} to ${r.client}'s live shop`;}
+function why(r){const w=[];if(r.kind==="keys"){w.push("it touches the passwords and login keys of the client's accounts");}else{if(r.visible)w.push("the client's customers will see it");if(r.hard)w.push("it is hard to undo");w.push("it changes the live shop");if(r.prot)w.push("it changes where web addresses lead");}return w;}
+function mine(r){const s=stepOf(r);return s===S.role;}
+function myCount(){return S.reqs.filter(r=>mine(r)).length;}
 
-function decide(a){
-  const yes=a.cs+a.hu+a.ls; let r;
-  if(a.prot) r=[1,"High",["operator","reviewer","director_approval"]];
-  else if(yes>=2) r=[2,"High",["operator","reviewer","client_approval"]];
-  else if(yes===1) r=[3,"Medium",["operator"]];
-  else if(a.sched) r=[4,"Medium",["operator"]];
-  else r=[5,"Low",["self"]];
-  if(a.direct && !r[2].includes("test")) r=[r[0],r[1],r[2].concat("test")];
-  return r;
-}
-function time(){clock+=4;const h=9+Math.floor(clock/60),m=clock%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");}
-function log(t,cls){S.log.push([time(),t,cls||""]);}
-function setState(st){S.state=st;S.path.push(st);}
+/* ---------- toast & modal ---------- */
+let tT;function toast(html,btn){const t=$("toast");t.innerHTML=html+(btn?`<div><button data-toast="${btn.go}">${esc(btn.label)}</button></div>`:"");t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),6500);}
+function modal(html){$("modalcard").innerHTML=html;$("modal").classList.add("show");}
+function closeModal(){$("modal").classList.remove("show");}
 
-function load(key){
-  const p=PRE[key]; clock=0;
-  S={key,a:{...p.a},sys:p.sys,log:[],path:[],done:new Set(),state:"",stopped:false,released:false,counts:{blocked:0,sentback:0,released:0,problems:0},published:""};
-  log("Request recorded: who asked, when, channel (R1); confirmation sent to client (R2)");
-  setState("Requested");
-  log("Agent produced the work; contributors recorded (R10)"); setState("Produced");
-  assess("Tier set");
-  render();
+/* ---------- Hermes replay ---------- */
+function continueHermes(){
+  if(S.busy)return;
+  if(S.waitingFor){const r=S.reqs.find(x=>x.id===S.waitingFor);toast(`Hermes is still waiting for request #${r.id} (${esc(r.client)}).`,{go:"req:"+r.id,label:"Open the request"});return;}
+  if(S.ev>=DATA.events.length){S.done=true;render();return;}
+  S.busy=true;render();
+  const step=()=>{
+    if(S.ev>=DATA.events.length){S.busy=false;S.done=true;render();toast("Hermes has finished all three jobs. Have a look at <b>This week</b>.",{go:"week",label:"Open This week"});return;}
+    const e=DATA.events[S.ev++];
+    if(e.type==="auto"){S.green+=e.read+e.draft;S.feed.unshift({ic:"g",i:"✓",h:`<b>${esc(e.client)}:</b> Hermes read ${e.read} thing${e.read!==1?"s":""}${e.draft?` and wrote ${e.draft} draft${e.draft>1?"s":""} inside Orbidots`:""}.`,s:"Green: nothing reached the client, so no one had to approve."});render();setTimeout(step,650);return;}
+    if(e.type==="jobdone"){S.feed.unshift({ic:"d",i:"■",h:`<b>${esc(e.client)}</b> job finished (${e.total} actions in total).`,s:e.client==="Client C"?"Only reading and drafts: the light stayed green the whole time.":""});render();setTimeout(step,650);return;}
+    if(e.type==="req"){
+      const r={...e,status:"open",okCount:0,version:1,old:[],clock:0};S.reqs.unshift(r);S.asked++;S.green+=e.inner||0;S.waitingFor=r.id;
+      rec(r,"Check Desk",`Stopped Hermes before it could ${r.kind==="keys"?"use the client's login keys":`make ${r.n} change${r.n>1?"s":""} to the live shop`}. Waiting for approval.`);
+      S.feed.unshift({ic:"r",i:"■",h:`<b>${esc(r.client)}:</b> Hermes wanted to ${r.kind==="keys"?"use the client's login keys":`make ${r.n} change${r.n>1?"s":""} to the live shop`}.`,s:"Red: the desk stopped Hermes and created request #"+r.id+"."});
+      S.busy=false;render();flashCard(r.id);
+      toast(`🛑 <b>New request #${r.id}</b><br>${esc(title(r))}. Hermes is waiting.`,{go:"req:"+r.id,label:"Open the request"});
+      return;
+    }
+  };
+  setTimeout(step,250);
 }
-function assess(why){
-  const [rule,tier,need]=decide(S.a);
-  S.rule=rule;S.tier=tier;S.need=need;S.done=new Set();
-  log(why+": "+tier+" by rule "+rule+" (rules v1)"); setState("TierSet"); setState("InCheck");
+function flashCard(id){setTimeout(()=>{const c=document.querySelector(`[data-open="${id}"]`);if(c){c.classList.add("flash");}},50);}
+
+/* ---------- approvals ---------- */
+function approve(id){
+  const r=S.reqs.find(x=>x.id===id);const s=stepOf(r);if(s!==S.role)return;
+  r.okCount++;rec(r,ROLE[S.role],S.role==="client"?"Approved via the approval link":S.role==="director"?"Approved as Director":"Checked it: OK");
+  if(r.okCount>=3){r.status="sent";S.sent++;S.waitingFor=null;rec(r,"Check Desk",`Released to ${r.client}'s ${r.kind==="keys"?"accounts":"shop"} with every yes on record.`);
+    S.feed.unshift({ic:"g",i:"✓",h:`<b>${esc(r.client)}:</b> request #${r.id} released.`,s:"Hermes continues its work."});
+    render();toast(`✅ <b>Request #${r.id} released.</b> Hermes can continue.`,{go:"home",label:"Back to Hermes"});return;}
+  const next=stepOf(r);render();
+  toast(`✓ Saved in the record. Now waiting for: <b>${esc(ROLE[next]).toLowerCase()}</b>.`,{go:"role:"+next,label:"Switch to "+ROLE[next]});
 }
-function missing(){return S.need.filter(n=>!S.done.has(n));}
-function act(k){
-  if(S.released&&k!=="outcomeok"&&k!=="outcomebad"){log("Already released. A problem now opens a new fix task.","");render();return;}
-  const m=missing();
-  if(k==="self"){if(!S.need.includes("self")){log("Agent self-check noted, but this tier needs people.","");}else{S.done.add("self");log("Agent self-check: pass");}}
-  if(k==="op"){if(S.need.includes("self")&&!S.need.includes("operator")){log("Operator check noted (not required for Low).");}else{S.done.add("operator");log("Operator OP1 checked: pass");}}
-  if(k==="rev"){if(!S.need.includes("reviewer")){log("Second check noted (not required for this tier).");}else{S.done.add("reviewer");log("Reviewer REV1 (second person) checked: pass");}}
-  if(k==="selfrev"){log("Refused: the operator cannot be the second person on own work (R4)","bad");}
-  if(k==="test"){if(!S.need.includes("test")){log("Test noted (not required here).");}else{S.done.add("test");log("Test recorded: pass (R9)");}}
-  if(k==="testfail"){log("Test recorded: FAILED, test SMS not received. Sent back before release","bad");S.counts.sentback++;setState("Rework");assess("Re-assessed after rework");}
-  if(k==="client"){if(!S.need.includes("client_approval")){log("Client approval noted (not required here).");}else{S.done.add("client_approval");log("Client CA clicked the approval link: approved (click = proof)","good");}}
-  if(k==="dir"){if(!S.need.includes("director_approval")){log("Director approval noted (not required here).");}else{S.done.add("director_approval");log("Director approved the protected action","good");}}
-  if(k==="change"){log("Work changed after checks: old checks no longer count","bad");S.counts.sentback++;setState("Rework");assess("Re-assessed");}
-  if(k==="stop"){S.stopped=true;log("Director stopped the task: budget not agreed (R11)","bad");setState("Stopped");}
-  if(k==="agent"){log("Agent tried to write to "+S.sys+" directly: refused, no key","bad");}
-  if(k==="release"){
-    if(S.stopped){S.counts.blocked++;log("Release BLOCKED: task was stopped by the Director","bad");}
-    else if(m.length){S.counts.blocked++;log("Release BLOCKED: missing "+m.map(x=>NAMES[x].toLowerCase()).join(", "),"bad");}
-    else{S.released=true;S.counts.released++;S.published=S.label||PRE[S.key].label;log("Released to "+S.sys+" by the desk, with every check on record","good");setState("Released");}
-  }
-  if(k==="outcomeok"&&S.released){log("Outcome: approved first time, no problem (R12)","good");setState("Closed");}
-  if(k==="outcomebad"&&S.released){S.counts.problems++;log("Outcome: problem found by client. New fix task #2 opened, linked to this one","bad");setState("Closed");}
-  const nowPending=S.tier==="High"&&!S.stopped&&!S.released&&missing().length&&missing().every(x=>x.endsWith("approval"));
-  if(nowPending&&S.state!=="WaitingForApproval")setState("WaitingForApproval");
-  render();
+function sendBack(id,reason){
+  const r=S.reqs.find(x=>x.id===id);
+  r.old=r.old.concat(reqSteps(r).slice(0,r.okCount).map(k=>({k,v:r.version})));
+  r.status="back";S.sentback++;rec(r,ROLE[S.role],`Sent back: "${reason}"`);
+  S.feed.unshift({ic:"b",i:"↩",h:`<b>${esc(r.client)}:</b> request #${r.id} sent back: ${esc(reason)}`,s:"Hermes fixes it and sends a new version."});
+  closeModal();render();toast("↩ Sent back to Hermes. It will send a new version.");
+}
+function newVersion(id){
+  const r=S.reqs.find(x=>x.id===id);r.version++;r.okCount=0;r.status="open";
+  rec(r,"Hermes",`Sent version ${r.version}. Earlier checks no longer count, so everyone checks again.`);render();
+  toast(`Version ${r.version} arrived. Earlier "yes" answers no longer count.`);
+}
+
+/* ---------- screens ---------- */
+function reqCard(r){
+  const s=stepOf(r);const done=r.status==="sent";const back=r.status==="back";
+  const pill=done?`<span class="pill g">Released</span>`:back?`<span class="pill b">Sent back · Hermes fixing it</span>`:mine(r)?`<span class="pill r">Waiting for you</span>`:`<span class="pill d">Waiting for: ${esc(ROLE[s]).toLowerCase()}</span>`;
+  const dots=reqSteps(r).map((k,i)=>`<i class="${i<r.okCount?"ok":(!done&&!back&&i===r.okCount?"now":"")}" title="${esc(STEPNAME[k])}"></i>`).join("");
+  return `<button class="reqcard" data-open="${r.id}"><span class="bar" style="background:${done?"var(--go)":"var(--stop)"}"></span><span class="body">
+    <span class="row"><b>#${r.id} · ${esc(title(r))}</b>${pill}</span>
+    <span class="mute small">${esc(r.client)} · ${esc(r.job)} · ${esc(r.when)}${r.version>1?` · version ${r.version}`:""}</span>
+    <span class="dots">${dots}<span>${done?"all 3 said yes":`${r.okCount} of 3 said yes`}</span></span></span></button>`;
+}
+function hermesCard(){
+  const w=S.waitingFor&&S.reqs.find(x=>x.id===S.waitingFor);
+  const st=S.done?`<span class="pulse idle"></span>Finished all jobs`:S.busy?`<span class="pulse"></span>Working…`:w?`<span class="pulse wait"></span>Waiting for request #${w.id}`:`<span class="pulse idle"></span>Ready to continue`;
+  const next=DATA.events[S.ev];
+  const nextJob=next?`${esc(next.client)}: ${esc(DATA.jobs[next.client])}`:"—";
+  return `<div class="card"><div class="hermes"><div class="avatar">🤖</div><div style="flex:1"><h2 style="margin:0">Hermes, the AI agent</h2><div class="small">${st}</div><div class="small mute">Now on: ${nextJob}</div></div></div>
+    <div class="actions">${w?`<button class="blue" data-open="${w.id}">Open request #${w.id}</button>`:`<button class="primary" id="continueBtn" data-act="continue" ${S.busy||S.done?"disabled":""}>▶ Let Hermes continue its work</button>`}</div>
+    <p class="small mute" style="margin-top:10px">${w?"Hermes can't touch the client's shop until the request is approved.":"Hermes works by itself. It only stops when its next step would reach a client."}</p></div>`;
+}
+function feedHTML(){return S.feed.length?`<ul class="feed">${S.feed.map(f=>`<li><span class="ic ${f.ic}">${f.i}</span><span><div>${f.h}</div>${f.s?`<div class="small mute">${esc(f.s)}</div>`:""}</span></li>`).join("")}</ul>`:`<div class="empty">Nothing yet. Press <b>▶ Let Hermes continue its work</b>.</div>`;}
+
+function homeScreen(){
+  const m=S.reqs.filter(r=>mine(r));
+  if(S.role==="client")return clientHome();
+  const greet={staff:["Hi! You run Hermes for Orbidots' clients.","Let Hermes work. When it wants to change a client's shop, you check it first."],
+    colleague:["Hi! You are the second pair of eyes.","You check work that someone else already checked. You can't be both people for the same request."],
+    director:["Hi! You see the big picture.","You approve the riskiest things (passwords, web addresses, money) and see how the week went."]}[S.role];
+  return `<div class="screen"><h1>${greet[0]}</h1><p class="mute">${greet[1]}</p>
+  <div class="grid2" style="margin-top:16px"><div class="stack">${hermesCard()}<div class="card"><h2>What Hermes did</h2>${feedHTML()}</div></div>
+  <div class="stack"><div class="card"><h2>Waiting for you <span class="badge ${m.length?"":"zero"}">${m.length}</span></h2>
+  ${m.length?m.map(reqCard).join(""):`<div class="empty">Nothing waits for you right now.${S.reqs.some(r=>stepOf(r))?`<br><span class="small">Other requests wait for someone else. Try <b>You are:</b> at the top.</span>`:""}</div>`}</div>
+  ${S.role==="director"?weekMini():""}
+  <div class="card"><h3>How the light works</h3><p class="small"><b style="color:var(--go)">Green</b>: only reading or drafts inside Orbidots. Hermes goes ahead.<br><b style="color:var(--stop)">Red</b>: the client will see it, it's hard to undo, or it touches passwords or web addresses. Two staff members check, then the client (or the Director) says yes.</p>
+  <p class="rn">DMN v1, hit policy FIRST. Red here = High tier (rules 1–2). Requests = batches of Hermes actions on one client within 15 min; tier = highest tier of its actions.</p></div></div></div></div>`;
+}
+function weekMini(){return `<div class="card"><h3>This week so far</h3><p class="small">${S.green} green actions · ${S.asked} requests · ${S.sent} released · ${S.sentback} sent back</p><button class="ghost" data-go="week">Open This week →</button></div>`;}
+
+function clientHome(){
+  const m=S.reqs.filter(r=>mine(r));const r=m[m.length-1];
+  return `<div class="screen"><h1>The client's phone</h1><p class="mute">This is what a client sees after getting a link from Orbidots. No login and no app: one screen, one decision.</p>
+  <div class="phone"><div class="notch"></div>${r?`<div class="from">From Orbidots · request #${r.id}${m.length>1?` · ${m.length-1} more waiting`:""}</div>
+  <h2 style="margin-top:6px">Can we publish this on your shop?</h2><p class="small mute">${esc(r.client)} · prepared with our AI assistant, checked by two of our staff ✓✓</p>
+  <div class="card" style="padding:12px"><b>What will change:</b><ul class="list small">${r.items.map(([t,v])=>`<li>${esc(t)}${v>1?` (${v}×)`:""}</li>`).join("")}</ul></div>
+  <div class="actions" style="flex-direction:column"><button class="ok" data-act="approve" data-id="${r.id}">✓ Yes, publish it</button><button class="no" data-act="back" data-id="${r.id}">Ask for changes</button></div>
+  <p class="small mute" style="margin-top:10px">Your answer is saved with the date and time.</p>`
+  :`<div class="empty" style="margin-top:40px">No approvals waiting.<br><span class="small">Requests reach the client only after two Orbidots staff members have checked them.</span></div>`}</div>
+  <p class="rn">Sequence diagram v1: the client approves by clicking a link; the click is the proof (approver, time, result). Client UX of a review link is comparable to proofing tools (e.g. Filestage, Ziflow).</p></div>`;
+}
+function inboxScreen(){
+  const tabs=[["mine","Waiting for me"],["all","All open"],["done","Released"]];
+  let list=S.reqs.filter(r=>S.inboxTab==="mine"?mine(r):S.inboxTab==="all"?r.status!=="sent":r.status==="sent");
+  return `<div class="screen"><h1>Requests</h1><p class="mute">Each request is one piece of Hermes's work that would reach a client. Click one to see it.</p>
+  <div class="chips">${tabs.map(([k,t])=>`<button data-itab="${k}" class="${S.inboxTab===k?"on":""}">${t}${k==="mine"?` (${myCount()})`:""}</button>`).join("")}</div>
+  ${list.length?list.map(reqCard).join(""):`<div class="empty">${S.reqs.length?"Nothing in this list.":"No requests yet. Go to <b>Home</b> and let Hermes continue its work."}</div>`}</div>`;
+}
+function requestScreen(){
+  const r=S.reqs.find(x=>x.id===S.open);if(!r){S.screen="inbox";return inboxScreen();}
+  const s=stepOf(r);const done=r.status==="sent", back=r.status==="back";
+  const steps=reqSteps(r).map((k,i)=>{const ok=i<r.okCount;const now=!done&&!back&&i===r.okCount;return `<li class="${ok?"ok":now?"now":""}"><span class="n">${ok?"✓":i+1}</span><span><div class="who"><b>${esc(STEPNAME[k])}</b></div><div class="small mute">${ok?"Said yes · saved in the record":now?(k===S.role?"<b style='color:var(--accent)'>Your turn</b>":"Waiting"):"Later"}</div></span></li>`;}).join("");
+  const olds=r.old.length?`<p class="small mute" style="margin-top:8px">Earlier "yes" answers for version ${r.old.map(o=>o.v).filter((v,i,a)=>a.indexOf(v)===i).join(", ")} no longer count, because the work changed.</p>`:"";
+  let act="";
+  if(done)act=`<div class="hint">✅ Released. Every yes is in the <button class="ghost" data-go="record" style="padding:0;min-height:0">Record</button>.</div>`;
+  else if(back)act=`<div class="hint">↩ Sent back. Hermes is fixing it.<div class="actions"><button class="primary" data-act="newv" data-id="${r.id}">Hermes sends the new version</button></div></div>`;
+  else if(s===S.role)act=`<div class="actions"><button class="ok" data-act="approve" data-id="${r.id}">✓ ${S.role==="staff"||S.role==="colleague"?"I checked it: OK":"Approve"}</button><button class="no" data-act="back" data-id="${r.id}">↩ Send back to Hermes</button></div>`;
+  else act=`<div class="hint">This step is for <b>${esc(ROLE[s]).toLowerCase()}</b>, not for you.<div class="actions"><button class="blue" data-act="switch" data-role2="${s}">Switch to ${esc(ROLE[s])}</button></div></div>`;
+  return `<div class="screen"><button class="ghost" data-go="inbox" style="padding-left:0">← All requests</button>
+  <div class="hero r"><div class="tag">🛑 Red · request #${r.id}${r.version>1?` · version ${r.version}`:""}</div><h1 style="margin-top:4px">Hermes wants to ${r.kind==="keys"?`use the login keys of ${esc(r.client)}'s accounts`:`make ${r.n} change${r.n>1?"s":""} to ${esc(r.client)}'s live shop`}</h1><div class="mute">${esc(r.job)} · ${esc(r.when)} (UTC)</div></div>
+  <div class="grid2"><div class="stack">
+    <div class="card"><h2>What will change</h2><ul class="list">${r.items.map(([t,v])=>`<li>${esc(t)}${v>1?` <span class="mute">(${v}×)</span>`:""}</li>`).join("")}</ul>
+    <p class="small mute" style="margin-top:10px">Shown in plain words, not as code, so you can judge it quickly.</p></div>
+    <div class="card"><h2>Why it needs approval</h2><ul class="list">${why(r).map(w=>`<li>${esc(w.charAt(0).toUpperCase()+w.slice(1))}</li>`).join("")}</ul>
+    <p class="rn">DMN v1 rule ${r.prot?1:2} → High: operator, reviewer (second person, R4), ${r.who}_approval. ${r.n} Hermes actions grouped into one request.</p></div>
+    <div class="real"><b>In September 2026:</b> this step went ahead directly. ${r.chat?"Staff were active in the chat with Hermes around that time, but there":"There"} was no place to record a check, so today nobody can show who looked at it.</div>
+  </div><div class="stack"><div class="card"><h2>Who must say yes</h2><ol class="steps">${steps}</ol>${olds}${act}</div></div></div></div>`;
+}
+function recordScreen(){
+  const clients=["all",...new Set(S.record.map(x=>x.client))];
+  const list=S.record.filter(x=>S.filter==="all"||x.client===S.filter);
+  return `<div class="screen"><h1>🔒 The record</h1><p class="mute">Every stop, check, approval and release, with who and when. Nothing here can be changed or deleted afterwards. If a client asks "who approved this?", the answer is here.</p>
+  <div class="chips">${clients.map(c=>`<button data-filter="${c}" class="${S.filter===c?"on":""}">${c==="all"?"All clients":esc(c)}</button>`).join("")}</div>
+  ${list.length?`<div class="card"><ul class="rec">${list.map(x=>`<li><span class="t">${esc(x.t)}</span><span class="w"><b>${esc(x.who)}</b></span><span>#${x.id} · ${esc(x.client)}: ${esc(x.what)}</span></li>`).join("")}</ul></div>`:`<div class="empty">The record is empty. It fills up as Hermes works and people answer requests.</div>`}
+  <p class="rn">Append-only SQLite record (schema v1.1): UPDATE/DELETE refused by triggers; a correction is a new row. Export to W3C PROV-DM planned (Moreau & Missier, 2013).</p></div>`;
+}
+function weekScreen(){
+  const every=67;const maxv=Math.max(every,S.asked,1);
+  return `<div class="screen"><h1>This week</h1><p class="mute">For the Director: how much Hermes did, how often people were asked, and what was sent back.</p>
+  <div class="tiles"><div class="tile"><b>${S.green}</b><span>green actions (no one needed)</span></div><div class="tile"><b style="color:var(--stop)">${S.asked}</b><span>requests (people asked)</span></div><div class="tile"><b style="color:var(--go)">${S.sent}</b><span>released with full record</span></div><div class="tile"><b style="color:var(--accent)">${S.sentback}</b><span>sent back to Hermes</span></div></div>
+  <div class="grid2"><div class="card"><h2>Fewer, better questions</h2>
+  <p>If the desk stopped Hermes before <i>every single</i> change, staff would get <b>67</b> questions for these three jobs. Grouping each piece of work into one request means <b>7</b>.</p>
+  <div class="bars"><div class="b"><span>Ask before every change</span><i style="width:${100*every/maxv}%;background:var(--keys)"></i><span>67</span></div>
+  <div class="b"><span>One request per piece of work</span><i style="width:${100*7/maxv}%;background:var(--accent)"></i><span>7</span></div>
+  <div class="b"><span>Asked so far in this demo</span><i style="width:${100*S.asked/maxv}%;background:var(--ink)"></i><span>${S.asked}</span></div></div>
+  <p class="small mute">When people get too many questions, they stop reading and just click yes. Fewer, clearer questions keep the check real.</p>
+  <p class="rn">Zhong et al. (2026), SOSP '26, Finding 6. Property test: grouping never lowers the tier (2,000 random cases).</p></div>
+  <div class="card"><h2>What we are still testing</h2><ul class="list small"><li>Staff will say for each of the 7 stops: right moment, wrong moment, or not sure.</li><li>All 7 came out red. Some may only need one colleague (amber).</li><li>The desk records <i>that</i> someone checked, not <i>how well</i>.</li></ul>
+  <p class="rn">Evaluation: FEDS rounds (logs → staff → Director), ADR with Orbidots. Independent test: Client D hold-out, 78 of 157 client rejections flagged.</p></div></div></div>`;
 }
 function render(){
-  $("presets").innerHTML=Object.entries(PRE).map(([k,p])=>`<button type="button" data-p="${k}" class="${S.key===k?"on":""}">${esc(p.label)}</button>`).join("")+(PRE[S.key].play.length?`<button type="button" class="go" id="play">Play the replay</button>`:"");
-  $("story").textContent=PRE[S.key].story;
-  $("qs").innerHTML=QS.map(([k,t])=>`<div class="q"><span>${esc(t)}</span><span class="tog"><button type="button" data-q="${k}" data-v="1" class="${S.a[k]?"on":""}" aria-pressed="${!!S.a[k]}">Yes</button><button type="button" data-q="${k}" data-v="0" class="${S.a[k]?"":"on"}" aria-pressed="${!S.a[k]}">No</button></span></div>`).join("");
-  $("tier").textContent=S.tier;
-  $("rule").textContent="rule "+S.rule+" of 5, rules v1";
-  $("need").innerHTML=S.need.map(n=>`<span class="chip ${S.done.has(n)?"ok":"miss"}">${S.done.has(n)?"✓ ":""}${esc(NAMES[n])}</span>`).join("");
-  const A=[["op","Operator checks"],["rev","Second person checks"],["selfrev","Operator reviews own work"],["test","Test passes"],["testfail","Test fails"],["client","Client approves (link)"],["dir","Director approves"],["self","Agent self-check"],["change","Work changes"],["agent","Agent writes directly"],["stop","Director stops","stop"],["release","Release to client","go"]];
-  const B=S.released?[["outcomeok","Outcome: OK first time","go"],["outcomebad","Outcome: problem found","stop"]]:[];
-  $("acts").innerHTML=A.concat(B).map(([k,t,c])=>`<button type="button" data-a="${k}" class="${c||""}">${esc(t)}</button>`).join("");
-  const last=S.log[S.log.length-1];
-  const g=$("gate");g.className="gate"+(last&&last[2]?" "+last[2]:"");g.textContent=last?last[1]:"";
-  const seen=new Set(S.path);
-  const extra=S.path.includes("Rework")?["Rework"]:[];const ex2=S.stopped?["Stopped"]:[];
-  $("track").innerHTML=STATES.concat(extra,ex2).map(s=>`<span class="st ${s===S.state?"now":seen.has(s)?"done":""}">${s.replace("WaitingForApproval","Waiting for approval").replace("TierSet","Tier set").replace("InCheck","In check")}</span>`).join("");
-  $("sysname").textContent=S.sys;
-  $("syscontent").textContent=S.released?"Published: the "+PRE[S.key].label.replace(/^E\d+ /,"")+", released by the desk.":"Nothing published yet. Only the desk can write here.";
-  $("log").innerHTML=S.log.map((r,i)=>`<li class="${r[2]}"><span>${i+1}</span><span>${r[0]}</span><span>${esc(r[1])}</span></li>`).join("");
-  $("log").scrollTop=1e6;
-  const c=S.counts;
-  $("counts").innerHTML=[["Release blocks",c.blocked],["Sent back",c.sentback],["Released",c.released],["Problems after",c.problems]].map(([t,v])=>`<div><b>${v}</b>${t}</div>`).join("");
+  document.querySelectorAll("#roles button").forEach(b=>b.classList.toggle("on",b.dataset.role===S.role));
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===(S.screen==="request"?"inbox":S.screen)));
+  const n=myCount();const bd=$("badge");bd.textContent=n;bd.className="badge"+(n?"":" zero");
+  const html={home:homeScreen,inbox:inboxScreen,request:requestScreen,record:recordScreen,week:weekScreen}[S.screen]();
+  $("main").innerHTML=html;
 }
+function go(screen){$("toast").classList.remove("show");S.screen=screen;render();window.scrollTo({top:0,behavior:"smooth"});}
+function setRole(r){S.role=r;if(S.screen==="request"){const q=S.reqs.find(x=>x.id===S.open);if(r==="client"&&q&&stepOf(q)==="client"){S.screen="home";}}render();toast(`You are now: <b>${esc(ROLE[r])}</b>.`);}
+
+/* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.p){load(b.dataset.p);return;}
-  if(b.id==="play"){const steps=PRE[S.key].play.slice();load(S.key);let i=0;const run=()=>{if(i<steps.length){act(steps[i++]);setTimeout(run,matchMedia("(prefers-reduced-motion: reduce)").matches?0:900);}};setTimeout(run,600);return;}
-  if(b.dataset.q){const v=+b.dataset.v;if(S.a[b.dataset.q]===v)return;S.a[b.dataset.q]=v;if(S.released){render();return;}assess("Answers changed, re-assessed");render();return;}
-  if(b.dataset.a)act(b.dataset.a);
+  if(b.dataset.role){setRole(b.dataset.role);return;}
+  if(b.dataset.go){go(b.dataset.go);return;}
+  if(b.dataset.open){S.open=+b.dataset.open;go("request");return;}
+  if(b.dataset.itab){S.inboxTab=b.dataset.itab;render();return;}
+  if(b.dataset.filter){S.filter=b.dataset.filter;render();return;}
+  if(b.dataset.toast){const g=b.dataset.toast;$("toast").classList.remove("show");
+    if(g.startsWith("req:")){S.open=+g.slice(4);go("request");}else if(g.startsWith("role:")){setRole(g.slice(5));}else go(g);return;}
+  const a=b.dataset.act;
+  if(a==="continue"){continueHermes();return;}
+  if(a==="approve"){approve(+b.dataset.id);return;}
+  if(a==="switch"){setRole(b.dataset.role2);return;}
+  if(a==="newv"){newVersion(+b.dataset.id);return;}
+  if(a==="back"){const id=+b.dataset.id;modal(`<h2>Send back to Hermes</h2><p class="mute">Why? Pick one. It goes into the record.</p><div class="opts">
+    ${["The content is wrong or unclear","Not now: wait for the client's go-ahead","I need more information first"].map(t=>`<button data-reason="${esc(t)}" data-id="${id}">${esc(t)}</button>`).join("")}</div><div class="actions"><button class="ghost" data-act="cancel">Cancel</button></div>`);return;}
+  if(b.dataset.reason){sendBack(+b.dataset.id,b.dataset.reason);return;}
+  if(a==="cancel"){closeModal();return;}
 });
-load("E9");
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();endTour();}});
+$("rsw").addEventListener("change",e=>document.body.classList.toggle("research",e.target.checked));
+$("resetbtn").onclick=()=>{S=fresh();render();toast("Demo restarted.");};
+
+/* ---------- guided tour ---------- */
+const TOUR=[
+ {sel:null,h:"Welcome 👋",t:"This demo shows how Orbidots could keep control of the AI agent Hermes that it uses for client work. It replays Hermes's <b>real work from September 2026</b>. Nothing touches a real shop."},
+ {sel:"#roles",h:"Who are you?",t:"Pick a person here. Each person only sees what they need: staff, a second colleague, the client, or the Director."},
+ {sel:"#continueBtn",h:"Let Hermes work",t:"Press this to replay Hermes's work. Safe work (reading, drafts) goes ahead by itself. When Hermes wants to change a client's shop, the desk stops it."},
+ {sel:"#tab-inbox",h:"Requests",t:"Every stop becomes a request here. Open it to see <b>what will change</b>, <b>why</b>, and <b>who must say yes</b>."},
+ {sel:"#tab-record",h:"The record",t:"Every yes and no is saved here with name and time. Nobody can change it afterwards."},
+ {sel:"#tab-week",h:"This week",t:"For the Director: how much Hermes did, and how often people had to be asked."},
+ {sel:null,h:"Ready?",t:"Start with <b>▶ Let Hermes continue its work</b>. You can always come back with <b>❓ Show me around</b>."}
+];
+let ti=-1;
+function showTour(i){
+  ti=i;const m=$("tourmask"),h=$("tourhole"),bx=$("tourbox");m.classList.add("show");
+  if(S.screen!=="home"&&TOUR[i].sel==="#continueBtn"){S.role="staff";S.screen="home";render();}
+  const st=TOUR[i];const el=st.sel&&document.querySelector(st.sel);
+  bx.innerHTML=`<div class="k">Step ${i+1} of ${TOUR.length}</div><h3>${st.h}</h3><div>${st.t}</div><div class="row"><button class="ghost" data-tour="end">Skip</button><span>${i>0?`<button data-tour="prev">Back</button> `:""}<button class="primary" data-tour="next">${i===TOUR.length-1?"Start":"Next →"}</button></span></div>`;
+  if(el){el.scrollIntoView({block:"center"});const r=el.getBoundingClientRect();const p=6;
+    Object.assign(h.style,{left:(r.left-p)+"px",top:(r.top-p)+"px",width:(r.width+2*p)+"px",height:(r.height+2*p)+"px"});
+    const bw=Math.min(340,innerWidth-24);let left=Math.min(Math.max(12,r.left),innerWidth-bw-12);let top=r.bottom+14;if(top+200>innerHeight)top=Math.max(12,r.top-214);
+    Object.assign(bx.style,{left:left+"px",top:top+"px",width:bw+"px",transform:"none"});}
+  else{Object.assign(h.style,{left:"50%",top:"50%",width:"0px",height:"0px"});Object.assign(bx.style,{left:"50%",top:"40%",width:Math.min(380,innerWidth-24)+"px",transform:"translate(-50%,-50%)"});}
+  const nb=bx.querySelector('[data-tour="next"]');nb&&nb.focus();
 }
+function endTour(){ti=-1;$("tourmask").classList.remove("show");try{localStorage.setItem("cd_tour","1")}catch(e){}}
+$("tourmask").addEventListener("click",e=>{const b=e.target.closest("button[data-tour]");if(!b)return;e.stopPropagation();
+  const k=b.dataset.tour;if(k==="end")endTour();else if(k==="next"){if(ti>=TOUR.length-1)endTour();else showTour(ti+1);}else if(k==="prev")showTour(Math.max(0,ti-1));});
+$("tourbtn").onclick=()=>{S.screen="home";S.role="staff";render();showTour(0);};
+addEventListener("resize",()=>{if(ti>=0)showTour(ti);});
+
+S=fresh();render();
+let seen=false;try{seen=localStorage.getItem("cd_tour")==="1"}catch(e){}
+if(!seen)setTimeout(()=>showTour(0),400);
 </script>
 </body>
 </html>
