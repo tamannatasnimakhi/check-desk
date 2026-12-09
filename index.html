@@ -147,7 +147,7 @@ label.sw{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:cente
 </header>
 <main id="main"></main>
 <footer><div class="row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-  <span>Check Desk prototype v2 · Master's thesis, Aarhus University · 6 Dec 2026</span>
+  <span>Check Desk prototype v2.2 · Master's thesis, Aarhus University · 10 Dec 2026</span>
   <label class="sw"><input type="checkbox" id="rsw"> Research view</label>
   <button class="ghost" id="resetbtn">↺ Start the demo again</button>
   <a href="story.html">Read the 5-step explanation</a>
@@ -261,7 +261,7 @@ function homeScreen(){
   ${m.length?m.map(reqCard).join(""):`<div class="empty">Nothing waits for you right now.${S.reqs.some(r=>stepOf(r))?`<br><span class="small">Other requests wait for someone else. Try <b>You are:</b> at the top.</span>`:""}</div>`}</div>
   ${S.role==="director"?weekMini():""}
   <div class="card"><h3>How the light works</h3><p class="small"><b style="color:var(--go)">Green</b>: only reading or drafts inside Orbidots. Hermes goes ahead.<br><b style="color:var(--stop)">Red</b>: the client will see it, it's hard to undo, or it touches passwords or web addresses. Two staff members check, then the client (or the Director) says yes.</p>
-  <p class="rn">DMN v1, hit policy FIRST. Red here = High tier (rules 1–2). Requests = batches of Hermes actions on one client within 15 min; tier = highest tier of its actions.</p></div></div></div></div>`;
+  <p class="rn">DMN v1, hit policy UNIQUE (exactly one rule fits; OMG DMN 1.5). Red here = High tier (rules 1–2). Requests = batches of Hermes actions on one client within 15 min; tier = highest tier of its actions.</p></div></div></div></div>`;
 }
 function weekMini(){return `<div class="card"><h3>This week so far</h3><p class="small">${S.green} green actions · ${S.asked} requests · ${S.sent} released · ${S.sentback} sent back</p><button class="ghost" data-go="week">Open This week →</button></div>`;}
 
@@ -323,7 +323,17 @@ function weekScreen(){
   <p class="small mute">When people get too many questions, they stop reading and just click yes. Fewer, clearer questions keep the check real.</p>
   <p class="rn">Zhong et al. (2026), SOSP '26, Finding 6. Property test: grouping never lowers the tier (2,000 random cases).</p></div>
   <div class="card"><h2>What we are still testing</h2><ul class="list small"><li>Staff will say for each of the 7 stops: right moment, wrong moment, or not sure.</li><li>All 7 came out red. Some may only need one colleague (amber).</li><li>The desk records <i>that</i> someone checked, not <i>how well</i>.</li></ul>
-  <p class="rn">Evaluation: FEDS rounds (logs → staff → Director), ADR with Orbidots. Independent test: Client D hold-out, 78 of 157 client rejections flagged.</p></div></div></div>`;
+  <p class="rn">Evaluation: FEDS rounds (logs → staff → Director), ADR with Orbidots. Independent test: Client D hold-out, 78 of 157 client rejections flagged.</p></div></div>
+  <div class="grid2"><div class="card"><h2>How the desk keeps getting checked</h2>
+  <ol class="list small"><li><b>Ask:</b> every client request is written down first.</li><li><b>Set the rules:</b> the rules say when to stop and who must say yes. Each change is a new version; old work keeps the rules it was checked with.</li><li><b>Use:</b> the desk applies the rules to every piece of work.</li><li><b>Measure:</b> every stop, check, send-back and client answer is recorded.</li><li><b>Improve:</b> each month, look at what clients sent back and change a rule only if the numbers show it.</li></ol>
+  <p class="small"><b>Example of "measure":</b> Client D's own brief, checked before sending, would have flagged:</p>
+  <div class="bars"><div class="b"><span>Leads the client rejected</span><i style="width:50%;background:var(--keys)"></i><span>78/157</span></div>
+  <div class="b"><span>Leads the client approved</span><i style="width:15%;background:var(--accent)"></i><span>10/66</span></div></div>
+  <p class="rn">Continuous validation (Torben T61): ask → structure → specify → implement → measure → improve. Record R12-R13; versioned rules R15. Hold-out D4 (2 Dec snapshot), not used to design the rules.</p></div>
+  <div class="card"><h2>Learning from each client <span class="small mute">(new)</span></h2>
+  <ul class="list small"><li>If a client sent back 2 of its last 5 results, the next piece of work for that client also needs the client's OK.</li><li>A new client (fewer than 3 results) always gets a person's check first.</li><li>Problems Orbidots caught itself don't count: that means the check worked.</li><li>Client history can only make checks stricter, never looser.</li></ul>
+  <p class="small">In this replay it adds <b>no extra stops</b> (still 7). It changes <b>who must say yes</b>: 4 → 5 client approvals when one client had sent work back.</p>
+  <p class="rn">Context signals ctx-v1 (prototype v2.2, Torben T59). Thresholds are design assumptions to check with staff; client histories here are simulated. Idea: the level of checking adapts to the situation (adaptive automation; Parasuraman et al., 2000).</p></div></div></div>`;
 }
 function render(){
   document.querySelectorAll("#roles button").forEach(b=>b.classList.toggle("on",b.dataset.role===S.role));
