@@ -147,7 +147,7 @@ label.sw{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:cente
 </header>
 <main id="main"></main>
 <footer><div class="row" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-  <span>Check Desk prototype v2.2 · Master's thesis, Aarhus University · 10 Dec 2026</span>
+  <span>Check Desk prototype v2.3 · Master's thesis, Aarhus University · 30 Dec 2026</span>
   <label class="sw"><input type="checkbox" id="rsw"> Research view</label>
   <button class="ghost" id="resetbtn">↺ Start the demo again</button>
   <a href="story.html">Read the 5-step explanation</a>
@@ -158,7 +158,7 @@ label.sw{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:cente
 <div id="tourmask"><div id="tourhole"></div><div id="tourbox"></div></div>
 
 <script>
-const DATA = {"events":[{"type":"auto","client":"Client C","read":41,"draft":5,"t":"01:40"},{"type":"jobdone","client":"Client C","job":"Research + ads plan","total":46},{"type":"auto","client":"Client B","read":40,"draft":2,"t":"17:24"},{"type":"req","id":1,"client":"Client B","job":"Articles + product pages","when":"22 Sep, 17:24","kind":"change","n":9,"items":[["Changes product texts for Google / image texts",8],["Changes other shop data",1]],"who":"client","visible":true,"hard":true,"prot":false,"chat":true,"inner":6},{"type":"auto","client":"Client B","read":7,"draft":0,"t":"18:23"},{"type":"req","id":2,"client":"Client B","job":"Articles + product pages","when":"22 Sep, 18:23","kind":"keys","n":12,"items":[["Reads, creates or refreshes login keys for the client's accounts",12]],"who":"director","visible":false,"hard":false,"prot":true,"chat":true,"inner":5},{"type":"auto","client":"Client B","read":8,"draft":0,"t":"18:58"},{"type":"req","id":3,"client":"Client B","job":"Articles + product pages","when":"22 Sep, 18:58","kind":"change","n":25,"items":[["Changes a blog article",11],["Changes product texts for Google / image texts",8],["Adds or removes link redirects (where old web addresses lead)",2],["Deletes content from the shop",2],["Changes other shop data",1],["Changes the shop's design files",1]],"who":"director","visible":true,"hard":true,"prot":true,"chat":true,"inner":78},{"type":"auto","client":"Client B","read":1,"draft":0,"t":"20:10"},{"type":"jobdone","client":"Client B","job":"Articles + product pages","total":193},{"type":"auto","client":"Client A","read":56,"draft":0,"t":"19:16"},{"type":"req","id":4,"client":"Client A","job":"Blog articles","when":"23 Sep, 19:16","kind":"keys","n":5,"items":[["Reads, creates or refreshes login keys for the client's accounts",5]],"who":"director","visible":false,"hard":false,"prot":true,"chat":true,"inner":6},{"type":"auto","client":"Client A","read":8,"draft":2,"t":"19:33"},{"type":"req","id":5,"client":"Client A","job":"Blog articles","when":"23 Sep, 19:33","kind":"change","n":7,"items":[["Changes a blog article",4],["Changes the shop's design files",2],["Changes product texts for Google / image texts",1]],"who":"client","visible":true,"hard":true,"prot":false,"chat":true,"inner":5},{"type":"auto","client":"Client A","read":3,"draft":3,"t":"20:09"},{"type":"req","id":6,"client":"Client A","job":"Blog articles","when":"23 Sep, 20:09","kind":"change","n":2,"items":[["Changes a blog article",1],["Changes other shop data",1]],"who":"client","visible":true,"hard":false,"prot":false,"chat":true,"inner":0},{"type":"auto","client":"Client A","read":9,"draft":2,"t":"20:22"},{"type":"req","id":7,"client":"Client A","job":"Blog articles","when":"24 Sep, 20:22","kind":"change","n":7,"items":[["Changes a blog article",6],["Changes the shop's design files",1]],"who":"client","visible":true,"hard":true,"prot":false,"chat":true,"inner":6},{"type":"auto","client":"Client A","read":1,"draft":0,"t":"20:25"},{"type":"jobdone","client":"Client A","job":"Blog articles","total":122}],"jobs":{"Client C":"Research + ads plan","Client B":"Articles + product pages","Client A":"Blog articles"}};
+const DATA = {"events": [{"type": "auto", "client": "Client C", "read": 41, "draft": 5, "t": "01:40"}, {"type": "jobdone", "client": "Client C", "job": "Research + ads plan", "total": 46}, {"type": "auto", "client": "Client B", "read": 41, "draft": 1, "t": "17:24"}, {"type": "req", "id": 1, "job": "Articles + product pages", "inner": 6, "n": 9, "nk": 0, "client": "Client B", "kind": "change", "when": "22 Sep, 17:24", "tier": "High", "rule": 2, "who": "client", "items": [["Changes product texts for Google / image texts", 8], ["Changes other shop data", 1]], "visible": true, "hard": true, "prot": false, "redirect": false, "chat": true}, {"type": "auto", "client": "Client B", "read": 8, "draft": 0, "t": "18:23"}, {"type": "req", "id": 2, "job": "Articles + product pages", "inner": 9, "n": 7, "nk": 7, "client": "Clients A+B", "kind": "keys", "when": "22 Sep, 18:23", "tier": "High", "rule": 1, "who": "director", "items": [["Opens, tests, refreshes or changes the client's login keys", 7]], "visible": false, "hard": false, "prot": true, "redirect": false, "chat": true}, {"type": "auto", "client": "Client B", "read": 8, "draft": 0, "t": "18:58"}, {"type": "req", "id": 3, "job": "Articles + product pages", "inner": 0, "n": 2, "nk": 0, "client": "Client A", "kind": "change", "when": "22 Sep, 18:58", "tier": "High", "rule": 2, "who": "client", "items": [["Changes product texts for Google / image texts", 2]], "visible": true, "hard": true, "prot": false, "redirect": false, "chat": true}, {"type": "auto", "client": "Client B", "read": 17, "draft": 3, "t": "19:06"}, {"type": "req", "id": 4, "job": "Articles + product pages", "inner": 59, "n": 22, "nk": 0, "client": "Client B", "kind": "change", "when": "22 Sep, 19:06", "tier": "High", "rule": 1, "who": "director", "items": [["Changes a blog article", 10], ["Changes product texts for Google / image texts", 6], ["Deletes content from the shop", 2], ["Adds or removes link redirects (where old web addresses lead)", 2], ["Changes other shop data", 1], ["Adds image files to the shop", 1]], "visible": true, "hard": true, "prot": true, "redirect": true, "chat": true}, {"type": "auto", "client": "Client B", "read": 1, "draft": 0, "t": "20:10"}, {"type": "jobdone", "client": "Client B", "job": "Articles + product pages", "total": 193}, {"type": "auto", "client": "Client A", "read": 23, "draft": 0, "t": "18:50"}, {"type": "req", "id": 5, "job": "Blog articles", "inner": 0, "n": 2, "nk": 2, "client": "Client A", "kind": "keys", "when": "23 Sep, 18:50", "tier": "High", "rule": 1, "who": "director", "items": [["Opens, tests, refreshes or changes the client's login keys", 2]], "visible": false, "hard": false, "prot": true, "redirect": false, "chat": true}, {"type": "auto", "client": "Client A", "read": 27, "draft": 0, "t": "19:06"}, {"type": "req", "id": 6, "job": "Blog articles", "inner": 21, "n": 16, "nk": 9, "client": "Client A", "kind": "change", "when": "23 Sep, 19:06", "tier": "High", "rule": 1, "who": "director", "items": [["Opens, tests, refreshes or changes the client's login keys", 9], ["Changes a blog article", 4], ["Adds image files to the shop", 2], ["Changes product texts for Google / image texts", 1]], "visible": false, "hard": false, "prot": true, "redirect": false, "chat": true}, {"type": "auto", "client": "Client A", "read": 3, "draft": 3, "t": "20:09"}, {"type": "req", "id": 7, "job": "Blog articles", "inner": 0, "n": 2, "nk": 0, "client": "Client A", "kind": "change", "when": "23 Sep, 20:09", "tier": "Medium", "rule": 3, "who": null, "items": [["Changes a blog article", 1], ["Changes other shop data", 1]], "visible": false, "hard": false, "prot": false, "redirect": false, "chat": true}, {"type": "auto", "client": "Client A", "read": 9, "draft": 2, "t": "20:22"}, {"type": "req", "id": 8, "job": "Blog articles", "inner": 5, "n": 9, "nk": 0, "client": "Client A", "kind": "change", "when": "24 Sep, 20:22", "tier": "High", "rule": 2, "who": "client", "items": [["Changes a blog article", 8], ["Adds image files to the shop", 1]], "visible": true, "hard": false, "prot": false, "redirect": false, "chat": true}, {"type": "jobdone", "client": "Client A", "job": "Blog articles", "total": 122}], "jobs": {"Client C": "Research + ads plan", "Client B": "Articles + product pages", "Client A": "Blog articles"}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ROLE={staff:"Staff running Hermes",colleague:"Second colleague",client:"Client",director:"Director"};
@@ -166,13 +166,16 @@ const STEPNAME={staff:"Staff member running Hermes checks it",colleague:"A secon
 let S;
 function fresh(){return {role:"staff",screen:"home",open:null,ev:0,reqs:[],record:[],feed:[],waitingFor:null,done:false,
   green:0,asked:0,sentback:0,sent:0,busy:false,filter:"all",inboxTab:"mine"};}
-function reqSteps(r){return ["staff","colleague",r.who];}
+function reqSteps(r){return r.tier==="Medium"?["staff"]:["staff","colleague",r.who];}
+function need(r){return reqSteps(r).length;}
+function col(r){return r.tier==="Medium"?"a":"r";}
+function word(r){return r.tier==="Medium"?"Amber":"Red";}
+function did(r){return r.kind==="keys"?`use the login keys of ${r.client}'s accounts`:`make ${r.n-r.nk} change${r.n-r.nk>1?"s":""} to ${r.client}'s live shop${r.nk?" and use its login keys":""}`;}
 function stepOf(r){if(r.status==="sent"||r.status==="back")return null;return reqSteps(r)[r.okCount];}
 function addMin(when,m){const [d,t]=when.split(", ");const [h,mi]=t.split(":").map(Number);const x=h*60+mi+m;return `${d}, ${String(Math.floor(x/60)%24).padStart(2,"0")}:${String(x%60).padStart(2,"0")}`;}
 function rec(r,who,what){r.clock=(r.clock||0)+3;S.record.unshift({t:addMin(r.when,r.clock),client:r.client,who,what,id:r.id});}
-function light(r){return r.who==="director"?"r":"r";}
-function title(r){return r.kind==="keys"?`Use the login keys of ${r.client}'s accounts`:`${r.n} change${r.n>1?"s":""} to ${r.client}'s live shop`;}
-function why(r){const w=[];if(r.kind==="keys"){w.push("it touches the passwords and login keys of the client's accounts");}else{if(r.visible)w.push("the client's customers will see it");if(r.hard)w.push("it is hard to undo");w.push("it changes the live shop");if(r.prot)w.push("it changes where web addresses lead");}return w;}
+function title(r){const d=did(r).replace(/^make /,"");return d.charAt(0).toUpperCase()+d.slice(1);}
+function why(r){const w=[];if(r.nk)w.push("it touches the passwords and login keys of the client's accounts");if(r.kind!=="keys"){if(r.visible)w.push("the client's customers will see it");if(r.hard)w.push("it is hard to undo");w.push("it changes the live shop");if(r.redirect)w.push("it changes where web addresses lead");}return w;}
 function mine(r){const s=stepOf(r);return s===S.role;}
 function myCount(){return S.reqs.filter(r=>mine(r)).length;}
 
@@ -194,8 +197,8 @@ function continueHermes(){
     if(e.type==="jobdone"){S.feed.unshift({ic:"d",i:"■",h:`<b>${esc(e.client)}</b> job finished (${e.total} actions in total).`,s:e.client==="Client C"?"Only reading and drafts: the light stayed green the whole time.":""});render();setTimeout(step,650);return;}
     if(e.type==="req"){
       const r={...e,status:"open",okCount:0,version:1,old:[],clock:0};S.reqs.unshift(r);S.asked++;S.green+=e.inner||0;S.waitingFor=r.id;
-      rec(r,"Check Desk",`Stopped Hermes before it could ${r.kind==="keys"?"use the client's login keys":`make ${r.n} change${r.n>1?"s":""} to the live shop`}. Waiting for approval.`);
-      S.feed.unshift({ic:"r",i:"■",h:`<b>${esc(r.client)}:</b> Hermes wanted to ${r.kind==="keys"?"use the client's login keys":`make ${r.n} change${r.n>1?"s":""} to the live shop`}.`,s:"Red: the desk stopped Hermes and created request #"+r.id+"."});
+      rec(r,"Check Desk",`Stopped Hermes before it could ${did(r)}. Waiting for approval.`);
+      S.feed.unshift({ic:"r",i:"■",h:`<b>${esc(r.client)}:</b> Hermes wanted to ${did(r)}.`,s:word(r)+": the desk stopped Hermes and created request #"+r.id+"."});
       S.busy=false;render();flashCard(r.id);
       toast(`🛑 <b>New request #${r.id}</b><br>${esc(title(r))}. Hermes is waiting.`,{go:"req:"+r.id,label:"Open the request"});
       return;
@@ -209,7 +212,7 @@ function flashCard(id){setTimeout(()=>{const c=document.querySelector(`[data-ope
 function approve(id){
   const r=S.reqs.find(x=>x.id===id);const s=stepOf(r);if(s!==S.role)return;
   r.okCount++;rec(r,ROLE[S.role],S.role==="client"?"Approved via the approval link":S.role==="director"?"Approved as Director":"Checked it: OK");
-  if(r.okCount>=3){r.status="sent";S.sent++;S.waitingFor=null;rec(r,"Check Desk",`Released to ${r.client}'s ${r.kind==="keys"?"accounts":"shop"} with every yes on record.`);
+  if(r.okCount>=need(r)){r.status="sent";S.sent++;S.waitingFor=null;rec(r,"Check Desk",`Released to ${r.client}'s ${r.kind==="keys"?"accounts":"shop"} with every yes on record.`);
     S.feed.unshift({ic:"g",i:"✓",h:`<b>${esc(r.client)}:</b> request #${r.id} released.`,s:"Hermes continues its work."});
     render();toast(`✅ <b>Request #${r.id} released.</b> Hermes can continue.`,{go:"home",label:"Back to Hermes"});return;}
   const next=stepOf(r);render();
@@ -233,10 +236,10 @@ function reqCard(r){
   const s=stepOf(r);const done=r.status==="sent";const back=r.status==="back";
   const pill=done?`<span class="pill g">Released</span>`:back?`<span class="pill b">Sent back · Hermes fixing it</span>`:mine(r)?`<span class="pill r">Waiting for you</span>`:`<span class="pill d">Waiting for: ${esc(ROLE[s]).toLowerCase()}</span>`;
   const dots=reqSteps(r).map((k,i)=>`<i class="${i<r.okCount?"ok":(!done&&!back&&i===r.okCount?"now":"")}" title="${esc(STEPNAME[k])}"></i>`).join("");
-  return `<button class="reqcard" data-open="${r.id}"><span class="bar" style="background:${done?"var(--go)":"var(--stop)"}"></span><span class="body">
+  return `<button class="reqcard" data-open="${r.id}"><span class="bar" style="background:${done?"var(--go)":r.tier==="Medium"?"var(--amber)":"var(--stop)"}"></span><span class="body">
     <span class="row"><b>#${r.id} · ${esc(title(r))}</b>${pill}</span>
     <span class="mute small">${esc(r.client)} · ${esc(r.job)} · ${esc(r.when)}${r.version>1?` · version ${r.version}`:""}</span>
-    <span class="dots">${dots}<span>${done?"all 3 said yes":`${r.okCount} of 3 said yes`}</span></span></span></button>`;
+    <span class="dots">${dots}<span>${done?(need(r)>1?"all 3 said yes":"1 said yes"):`${r.okCount} of ${need(r)} said yes`}</span></span></span></button>`;
 }
 function hermesCard(){
   const w=S.waitingFor&&S.reqs.find(x=>x.id===S.waitingFor);
@@ -260,8 +263,8 @@ function homeScreen(){
   <div class="stack"><div class="card"><h2>Waiting for you <span class="badge ${m.length?"":"zero"}">${m.length}</span></h2>
   ${m.length?m.map(reqCard).join(""):`<div class="empty">Nothing waits for you right now.${S.reqs.some(r=>stepOf(r))?`<br><span class="small">Other requests wait for someone else. Try <b>You are:</b> at the top.</span>`:""}</div>`}</div>
   ${S.role==="director"?weekMini():""}
-  <div class="card"><h3>How the light works</h3><p class="small"><b style="color:var(--go)">Green</b>: only reading or drafts inside Orbidots. Hermes goes ahead.<br><b style="color:var(--stop)">Red</b>: the client will see it, it's hard to undo, or it touches passwords or web addresses. Two staff members check, then the client (or the Director) says yes.</p>
-  <p class="rn">DMN v1, hit policy UNIQUE (exactly one rule fits; OMG DMN 1.5). Red here = High tier (rules 1–2). Requests = batches of Hermes actions on one client within 15 min; tier = highest tier of its actions.</p></div></div></div></div>`;
+  <div class="card"><h3>How the light works</h3><p class="small"><b style="color:var(--go)">Green</b>: only reading or drafts inside Orbidots. Hermes goes ahead.<br><b style="color:var(--amber)">Amber</b>: one of the three questions is yes, for example a change in the shop that the public cannot see yet. The staff member running Hermes checks it.<br><b style="color:var(--stop)">Red</b>: at least two of the questions are yes (the client will see it, it is hard to undo, it changes a live system), or it touches passwords or web addresses. Two staff members check, then the client (or the Director) says yes.</p>
+  <p class="rn">DMN v1, hit policy UNIQUE (exactly one rule fits; OMG DMN 1.5). Red = High tier (rules 1–2), amber = Medium (rules 3–4). Requests = batches of Hermes actions on one client; a batch stays open while the next action follows within 15 min; tier = highest tier of its actions.</p></div></div></div></div>`;
 }
 function weekMini(){return `<div class="card"><h3>This week so far</h3><p class="small">${S.green} green actions · ${S.asked} requests · ${S.sent} released · ${S.sentback} sent back</p><button class="ghost" data-go="week">Open This week →</button></div>`;}
 
@@ -294,13 +297,13 @@ function requestScreen(){
   else if(s===S.role)act=`<div class="actions"><button class="ok" data-act="approve" data-id="${r.id}">✓ ${S.role==="staff"||S.role==="colleague"?"I checked it: OK":"Approve"}</button><button class="no" data-act="back" data-id="${r.id}">↩ Send back to Hermes</button></div>`;
   else act=`<div class="hint">This step is for <b>${esc(ROLE[s]).toLowerCase()}</b>, not for you.<div class="actions"><button class="blue" data-act="switch" data-role2="${s}">Switch to ${esc(ROLE[s])}</button></div></div>`;
   return `<div class="screen"><button class="ghost" data-go="inbox" style="padding-left:0">← All requests</button>
-  <div class="hero r"><div class="tag">🛑 Red · request #${r.id}${r.version>1?` · version ${r.version}`:""}</div><h1 style="margin-top:4px">Hermes wants to ${r.kind==="keys"?`use the login keys of ${esc(r.client)}'s accounts`:`make ${r.n} change${r.n>1?"s":""} to ${esc(r.client)}'s live shop`}</h1><div class="mute">${esc(r.job)} · ${esc(r.when)} (UTC)</div></div>
+  <div class="hero ${col(r)}"><div class="tag">${r.tier==="Medium"?"✋":"🛑"} ${word(r)} · request #${r.id}${r.version>1?` · version ${r.version}`:""}</div><h1 style="margin-top:4px">Hermes wants to ${esc(did(r))}</h1><div class="mute">${esc(r.job)} · ${esc(r.when)} (UTC)</div></div>
   <div class="grid2"><div class="stack">
     <div class="card"><h2>What will change</h2><ul class="list">${r.items.map(([t,v])=>`<li>${esc(t)}${v>1?` <span class="mute">(${v}×)</span>`:""}</li>`).join("")}</ul>
     <p class="small mute" style="margin-top:10px">Shown in plain words, not as code, so you can judge it quickly.</p></div>
     <div class="card"><h2>Why it needs approval</h2><ul class="list">${why(r).map(w=>`<li>${esc(w.charAt(0).toUpperCase()+w.slice(1))}</li>`).join("")}</ul>
-    <p class="rn">DMN v1 rule ${r.prot?1:2} → High: operator, reviewer (second person, R4), ${r.who}_approval. ${r.n} Hermes actions grouped into one request.</p></div>
-    <div class="real"><b>In September 2026:</b> this step went ahead directly. ${r.chat?"Staff were active in the chat with Hermes around that time, but there":"There"} was no place to record a check, so today nobody can show who looked at it.</div>
+    <p class="rn">DMN v1 rule ${r.rule} → ${r.tier}: ${r.tier==="Medium"?"operator":`operator, reviewer (second person, R4), ${r.who}_approval`}. ${r.n} Hermes actions grouped into one request.</p></div>
+    <div class="real"><b>In September 2026:</b> this step went ahead directly. ${r.chat?"Staff were active in the chat with Hermes around that time, but there":"There"} was no place to record a check.</div>
   </div><div class="stack"><div class="card"><h2>Who must say yes</h2><ol class="steps">${steps}</ol>${olds}${act}</div></div></div></div>`;
 }
 function recordScreen(){
@@ -312,28 +315,28 @@ function recordScreen(){
   <p class="rn">Append-only SQLite record (schema v1.1): UPDATE/DELETE refused by triggers; a correction is a new row. Export to W3C PROV-DM planned (Moreau & Missier, 2013).</p></div>`;
 }
 function weekScreen(){
-  const every=67;const maxv=Math.max(every,S.asked,1);
+  const every=69;const maxv=Math.max(every,S.asked,1);
   return `<div class="screen"><h1>This week</h1><p class="mute">For the Director: how much Hermes did, how often people were asked, and what was sent back.</p>
   <div class="tiles"><div class="tile"><b>${S.green}</b><span>green actions (no one needed)</span></div><div class="tile"><b style="color:var(--stop)">${S.asked}</b><span>requests (people asked)</span></div><div class="tile"><b style="color:var(--go)">${S.sent}</b><span>released with full record</span></div><div class="tile"><b style="color:var(--accent)">${S.sentback}</b><span>sent back to Hermes</span></div></div>
   <div class="grid2"><div class="card"><h2>Fewer, better questions</h2>
-  <p>If the desk stopped Hermes before <i>every single</i> change, staff would get <b>67</b> questions for these three jobs. Grouping each piece of work into one request means <b>7</b>.</p>
-  <div class="bars"><div class="b"><span>Ask before every change</span><i style="width:${100*every/maxv}%;background:var(--keys)"></i><span>67</span></div>
-  <div class="b"><span>One request per piece of work</span><i style="width:${100*7/maxv}%;background:var(--accent)"></i><span>7</span></div>
+  <p>If the desk stopped Hermes before <i>every single</i> change, it would stop <b>69</b> times in these three jobs. Grouping each piece of work into one request means <b>8</b> stops here, or <b>13</b> if one request may cover only 15 minutes.</p>
+  <div class="bars"><div class="b"><span>Ask before every change</span><i style="width:${100*every/maxv}%;background:var(--keys)"></i><span>69</span></div>
+  <div class="b"><span>One request per piece of work</span><i style="width:${100*8/maxv}%;background:var(--accent)"></i><span>8</span></div>
   <div class="b"><span>Asked so far in this demo</span><i style="width:${100*S.asked/maxv}%;background:var(--ink)"></i><span>${S.asked}</span></div></div>
   <p class="small mute">When people get too many questions, they stop reading and just click yes. Fewer, clearer questions keep the check real.</p>
   <p class="rn">Zhong et al. (2026), SOSP '26, Finding 6. Property test: grouping never lowers the tier (2,000 random cases).</p></div>
-  <div class="card"><h2>What we are still testing</h2><ul class="list small"><li>Staff will say for each of the 7 stops: right moment, wrong moment, or not sure.</li><li>All 7 came out red. Some may only need one colleague (amber).</li><li>The desk records <i>that</i> someone checked, not <i>how well</i>.</li></ul>
-  <p class="rn">Evaluation: FEDS rounds (logs → staff → Director), ADR with Orbidots. Independent test: Client D hold-out, 78 of 157 client rejections flagged.</p></div></div>
+  <div class="card"><h2>What we don't know yet</h2><ul class="list small"><li>No staff member has judged the 8 stops one by one yet, so we don't know if each came at the right moment.</li><li>7 of the 8 came out red and need three people. One came out amber and needs one.</li><li>The desk has not been used in live work.</li><li>The desk records <i>that</i> someone checked, not <i>how well</i>.</li></ul>
+  <p class="rn">Evaluation: FEDS rounds (logs → staff → Director), ADR with Orbidots. Independent test: Client D hold-out, 81 of 157 client rejections flagged (63 with the client's brief alone).</p></div></div>
   <div class="grid2"><div class="card"><h2>How the desk keeps getting checked</h2>
   <ol class="list small"><li><b>Ask:</b> every client request is written down first.</li><li><b>Set the rules:</b> the rules say when to stop and who must say yes. Each change is a new version; old work keeps the rules it was checked with.</li><li><b>Use:</b> the desk applies the rules to every piece of work.</li><li><b>Measure:</b> every stop, check, send-back and client answer is recorded.</li><li><b>Improve:</b> at a regular review agreed with Orbidots, a person looks at what clients sent back and changes a rule only if the numbers show it. <i>(The desk keeps the numbers; this review is done by people and is not built into the prototype.)</i></li></ol>
-  <p class="small"><b>Example of "measure":</b> Client D's own brief, checked before sending, would have flagged:</p>
-  <div class="bars"><div class="b"><span>Leads the client rejected</span><i style="width:50%;background:var(--keys)"></i><span>78/157</span></div>
+  <p class="small"><b>Example of "measure":</b> Client D's own brief plus Orbidots' rule that a lead needs an e-mail address, checked before sending, would have flagged:</p>
+  <div class="bars"><div class="b"><span>Leads the client rejected</span><i style="width:52%;background:var(--keys)"></i><span>81/157</span></div>
   <div class="b"><span>Leads the client approved</span><i style="width:15%;background:var(--accent)"></i><span>10/66</span></div></div>
-  <p class="rn">Continuous validation (Torben T61): ask → structure → specify → implement → measure → improve. Record R12-R13; versioned rules R15. Hold-out D4 (2 Dec snapshot), not used to design the rules.</p></div>
-  <div class="card"><h2>Learning from each client <span class="small mute">(new)</span></h2>
-  <ul class="list small"><li>If a client sent back 2 of its last 5 results, the next piece of work for that client also needs the client's OK.</li><li>A new client (fewer than 3 results) always gets a person's check first.</li><li>Problems Orbidots caught itself don't count: that means the check worked.</li><li>Client history can only make checks stricter, never looser.</li></ul>
-  <p class="small">On the risky work in this replay it changes <b>who must say yes</b> (4 → 5 client approvals when one client had sent work back); it cannot add stops there, because all 7 already need the most checks.</p><p class="small"><b>The trade-off:</b> if drafts for clients also went through the desk, a client with fewer than 3 recorded results would get a stop for every piece of draft work, until 3 results are recorded: <b>7 → 16 stops</b> in this replay. This is why the desk only covers work that reaches the client. <b>Open question for staff:</b> should drafts for a new client be checked, or only work that reaches the client?</p>
-  <p class="rn">Context signals ctx-v1 (prototype v2.2, Torben T59). Thresholds are design assumptions to check with staff; client histories here are simulated. Idea: the level of checking adapts to the situation (adaptive automation; Parasuraman et al., 2000).</p></div></div></div>`;
+  <p class="rn">Continuous validation: ask → structure → specify → implement → measure → improve. Record R12-R13; versioned rules R15. Hold-out D4 (2 Dec snapshot, recounted 30 Dec), not used to design the rules. No upload in the 30 days before the lead was added counts as a failure.</p></div>
+  <div class="card"><h2>Learning from each client</h2>
+  <ul class="list small"><li>If a client sent back 2 of its last 5 results, the next piece of work for that client gets one step stricter and also needs the client's OK.</li><li>A new client (fewer than 3 results) always gets a person's check first.</li><li>Problems Orbidots caught itself don't count: that means the check worked.</li><li>Client history can only make checks stricter, never looser.</li></ul>
+  <p class="small">On the risky work in this replay it changes <b>who must say yes</b> (3 → 6 client approvals if Client A had sent work back); it adds no stops there.</p><p class="small"><b>The trade-off:</b> if drafts for clients also went through the desk, a client with fewer than 3 recorded results would get a stop for every piece of draft work, until 3 results are recorded: <b>8 → 18 stops</b> in this replay. This is why the desk only covers work that reaches the client.</p>
+  <p class="rn">Context signals ctx-v1. Thresholds are design assumptions to check with staff; client histories here are simulated. Idea: the level of checking adapts to the situation (adaptive automation; Parasuraman et al., 2000).</p></div></div></div>`;
 }
 function render(){
   document.querySelectorAll("#roles button").forEach(b=>b.classList.toggle("on",b.dataset.role===S.role));
